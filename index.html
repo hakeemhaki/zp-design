@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zillion Parts – Portal pages</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Open Sans',Helvetica,Arial,sans-serif;color:#001F38;background:linear-gradient(90deg,#E9F1F5 0%,#EEF4F7 40%,#F5F8FA 70%,#E6EEF2 100%)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 48px;background:#FFFFFF}
+header img{height:72px;display:block}
+.tag{font-size:13px;font-weight:700;color:#0D3D54;background:#E9F1F5;padding:6px 12px;border-radius:999px}
+main{max-width:1200px;margin:0 auto;padding:40px 24px 64px}
+h1{margin:0 0 6px;font-size:36px;line-height:1.15}
+.lead{margin:0 0 32px;color:#4F5A63;font-size:15px;max-width:70ch;line-height:1.6}
+h2{margin:28px 0 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0D3D54}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px;border-radius:18px;text-decoration:none;color:#001F38;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(0,31,56,.07);transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,31,56,.12)}
+.card:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
+.name{font-size:17px;font-weight:700}
+.desc{font-size:14px;line-height:1.55;color:#4F5A63}
+.file{margin-top:auto;padding-top:8px;font-size:12px;font-weight:600;color:#0D3D54}
+.note{margin-top:36px;font-size:13px;color:#4F5A63}
+@media (max-width:760px){header{padding:8px 16px}header img{height:50px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><img src="assets/zillion-logo.png" alt="Zillion Parts"><span class="tag">Design preview</span></header>
+<main>
+<h1>Portal pages</h1>
+<p class="lead">Every page of the new customer and executive portal design. Open a page to see it; the logo on each page brings you back here. All pages adapt to phones, so open them on a phone (or a narrow browser window) to see the mobile design.</p>
+<section aria-labelledby="g-cust">
+<h2 id="g-cust">Customer portal</h2>
+<ul class="grid">
+<li><a class="card" href="dashboard.html"><span class="name">Dashboard</span><span class="desc">Notifications, messages, quotes, calendar and tracking at a glance.</span><span class="file">dashboard.html</span></a></li>
+<li><a class="card" href="my-profile.html"><span class="name">My Profile</span><span class="desc">Account information, email and password, addresses and account deletion.</span><span class="file">my-profile.html</span></a></li>
+<li><a class="card" href="my-quote.html"><span class="name">My Quote</span><span class="desc">Quote requests table with status, validity, invoices and actions.</span><span class="file">my-quote.html</span></a></li>
+<li><a class="card" href="my-quotes-board.html"><span class="name">My Quotes (board)</span><span class="desc">Quotes arranged as a board by status.</span><span class="file">my-quotes-board.html</span></a></li>
+<li><a class="card" href="my-orders.html"><span class="name">My Orders</span><span class="desc">Order steps from confirmation to delivery, plus Create RMA.</span><span class="file">my-orders.html</span></a></li>
+<li><a class="card" href="tech-support-log.html"><span class="name">Tech. Support Log</span><span class="desc">Support requests with model, product, date and admin reply.</span><span class="file">tech-support-log.html</span></a></li>
+<li><a class="card" href="events-calendar.html"><span class="name">Events Calendar</span><span class="desc">Month, week, day and list views with search, category and location filters.</span><span class="file">events-calendar.html</span></a></li>
+</ul>
+</section>
+<section aria-labelledby="g-prem">
+<h2 id="g-prem">Premium portal</h2>
+<ul class="grid">
+<li><a class="card" href="premium-dashboard.html"><span class="name">Dashboard</span><span class="desc">Tracking, financial and messaging notifications with the calendar, red premium sidebar.</span><span class="file">premium-dashboard.html</span></a></li>
+</ul>
+</section>
+<section aria-labelledby="g-exec">
+<h2 id="g-exec">Executive portal</h2>
+<ul class="grid">
+<li><a class="card" href="executive-quote-requests.html"><span class="name">Quote Requests</span><span class="desc">All-portal quote requests with stages, RFQ status and actions.</span><span class="file">executive-quote-requests.html</span></a></li>
+<li><a class="card" href="message-to-customer.html"><span class="name">Message to Customer</span><span class="desc">Inbox of customer conversations with reader, reply and new message.</span><span class="file">message-to-customer.html</span></a></li>
+<li><a class="card" href="message-to-zillion-parts.html"><span class="name">Message to Zillion Parts</span><span class="desc">Messages with the Zillion Parts departments, with reply and new message.</span><span class="file">message-to-zillion-parts.html</span></a></li>
+</ul>
+</section>
+<p class="note">Static design preview. Content comes from the portal at the time of the design; buttons that would change data do nothing.</p>
+</main>
+</body>
+</html>

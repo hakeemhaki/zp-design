@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Requests – Zillion Parts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#001F38;font-family:'Open Sans',Helvetica,Arial,sans-serif;color:#001F38}
+button,input,select,textarea{font-family:'Open Sans',Helvetica,Arial,sans-serif}
+a{color:#0D3D54}a:hover{color:#E88B00}
+.h-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:6px;font:500 16px 'Open Sans',Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;border:2px solid #001F38;background:#fff;color:#001F38}
+.h-dark{background:#001F38;color:#fff}.h-dark:hover{background:#0D3D54;border-color:#0D3D54;color:#fff}
+.h-out{font-weight:700;border-radius:6px 0 0 6px}.h-out:hover{background:#F3F5F7}
+.h-globe{border-radius:999px;border-width:1.5px;padding:0 14px 0 4px;color:#333;font-weight:400;min-height:44px}.h-globe:hover{background:#F3F5F7}
+.h-icon{width:44px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;border-radius:6px}.h-icon:hover{background:#F3F5F7}
+.muted{color:#4F5A63}
+
+/* stage + glass */
+.shell{height:100vh}
+.stage{position:relative;display:flex;flex:1 1 auto;min-height:0;overflow:hidden;background:linear-gradient(90deg,#E9F1F5 0%,#EEF4F7 40%,#F5F8FA 70%,#E6EEF2 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(0,31,56,.08)}
+
+/* collapsible sidebar */
+.content{overflow-y:auto}
+.side-wrap{position:relative;flex:0 0 84px;z-index:30}
+.side{position:absolute;top:0;left:0;bottom:0;width:84px;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:22px 16px 20px;background:#001F38;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);color:#FFFFFF;transition:width .38s cubic-bezier(.4,0,.2,1),box-shadow .38s ease;will-change:width}
+.side:hover,.side:focus-within{width:304px;box-shadow:28px 0 60px rgba(0,31,56,.3);transition:width .62s cubic-bezier(.22,1,.36,1) .12s,box-shadow .62s ease .12s}
+.side .t{opacity:0;transform:translateX(-8px);white-space:nowrap;transition:opacity .12s ease,transform .12s ease}
+.side:hover .t,.side:focus-within .t{opacity:1;transform:none;transition:opacity .4s ease .5s,transform .5s cubic-bezier(.22,1,.36,1) .5s}
+.side:hover .side-menu .item::after,.side:focus-within .side-menu .item::after{content:"";position:absolute;left:51px;top:50%;height:10px;margin-top:-5px;width:46%;border-radius:6px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.06) 100%);background-size:220% 100%;animation:zp-skel .95s ease-in-out .16s both}
+.side:hover .side-menu .item.on::after,.side:focus-within .side-menu .item.on::after{background:linear-gradient(90deg,rgba(0,31,56,.06) 0%,rgba(0,31,56,.18) 50%,rgba(0,31,56,.06) 100%);background-size:220% 100%}
+@keyframes zp-skel{0%{opacity:0;background-position:120% 0}18%{opacity:1}62%{opacity:1;background-position:-20% 0}100%{opacity:0;background-position:-60% 0}}
+.side:hover .side-menu > div:nth-child(1) .item::after,.side:focus-within .side-menu > div:nth-child(1) .item::after{animation-delay:0.160s;width:52%}
+.side:hover .side-menu > div:nth-child(1) .t,.side:focus-within .side-menu > div:nth-child(1) .t{transition-delay:0.500s,0.500s}
+.side:hover .side-menu > div:nth-child(2) .item::after,.side:focus-within .side-menu > div:nth-child(2) .item::after{animation-delay:0.195s;width:40%}
+.side:hover .side-menu > div:nth-child(2) .t,.side:focus-within .side-menu > div:nth-child(2) .t{transition-delay:0.535s,0.535s}
+.side:hover .side-menu > div:nth-child(3) .item::after,.side:focus-within .side-menu > div:nth-child(3) .item::after{animation-delay:0.230s;width:58%}
+.side:hover .side-menu > div:nth-child(3) .t,.side:focus-within .side-menu > div:nth-child(3) .t{transition-delay:0.570s,0.570s}
+.side:hover .side-menu > div:nth-child(4) .item::after,.side:focus-within .side-menu > div:nth-child(4) .item::after{animation-delay:0.265s;width:46%}
+.side:hover .side-menu > div:nth-child(4) .t,.side:focus-within .side-menu > div:nth-child(4) .t{transition-delay:0.605s,0.605s}
+.side:hover .side-menu > div:nth-child(5) .item::after,.side:focus-within .side-menu > div:nth-child(5) .item::after{animation-delay:0.300s;width:62%}
+.side:hover .side-menu > div:nth-child(5) .t,.side:focus-within .side-menu > div:nth-child(5) .t{transition-delay:0.640s,0.640s}
+.side:hover .side-menu > div:nth-child(6) .item::after,.side:focus-within .side-menu > div:nth-child(6) .item::after{animation-delay:0.335s;width:44%}
+.side:hover .side-menu > div:nth-child(6) .t,.side:focus-within .side-menu > div:nth-child(6) .t{transition-delay:0.675s,0.675s}
+.side:hover .side-menu > div:nth-child(7) .item::after,.side:focus-within .side-menu > div:nth-child(7) .item::after{animation-delay:0.370s;width:54%}
+.side:hover .side-menu > div:nth-child(7) .t,.side:focus-within .side-menu > div:nth-child(7) .t{transition-delay:0.710s,0.710s}
+.side:hover .side-menu > div:nth-child(8) .item::after,.side:focus-within .side-menu > div:nth-child(8) .item::after{animation-delay:0.405s;width:52%}
+.side:hover .side-menu > div:nth-child(8) .t,.side:focus-within .side-menu > div:nth-child(8) .t{transition-delay:0.745s,0.745s}
+.side:hover .side-menu > div:nth-child(9) .item::after,.side:focus-within .side-menu > div:nth-child(9) .item::after{animation-delay:0.440s;width:40%}
+.side:hover .side-menu > div:nth-child(9) .t,.side:focus-within .side-menu > div:nth-child(9) .t{transition-delay:0.780s,0.780s}
+.side:hover .side-menu > div:nth-child(10) .item::after,.side:focus-within .side-menu > div:nth-child(10) .item::after{animation-delay:0.475s;width:58%}
+.side:hover .side-menu > div:nth-child(10) .t,.side:focus-within .side-menu > div:nth-child(10) .t{transition-delay:0.815s,0.815s}
+.side:hover .side-menu > div:nth-child(11) .item::after,.side:focus-within .side-menu > div:nth-child(11) .item::after{animation-delay:0.510s;width:46%}
+.side:hover .side-menu > div:nth-child(11) .t,.side:focus-within .side-menu > div:nth-child(11) .t{transition-delay:0.850s,0.850s}
+.side:hover .side-menu > div:nth-child(12) .item::after,.side:focus-within .side-menu > div:nth-child(12) .item::after{animation-delay:0.545s;width:62%}
+.side:hover .side-menu > div:nth-child(12) .t,.side:focus-within .side-menu > div:nth-child(12) .t{transition-delay:0.885s,0.885s}
+.side:hover .side-menu > div:nth-child(13) .item::after,.side:focus-within .side-menu > div:nth-child(13) .item::after{animation-delay:0.580s;width:44%}
+.side:hover .side-menu > div:nth-child(13) .t,.side:focus-within .side-menu > div:nth-child(13) .t{transition-delay:0.920s,0.920s}
+.side:hover .side-menu > div:nth-child(14) .item::after,.side:focus-within .side-menu > div:nth-child(14) .item::after{animation-delay:0.615s;width:54%}
+.side:hover .side-menu > div:nth-child(14) .t,.side:focus-within .side-menu > div:nth-child(14) .t{transition-delay:0.955s,0.955s}
+.side:hover .side-menu > div:nth-child(15) .item::after,.side:focus-within .side-menu > div:nth-child(15) .item::after{animation-delay:0.650s;width:52%}
+.side:hover .side-menu > div:nth-child(15) .t,.side:focus-within .side-menu > div:nth-child(15) .t{transition-delay:0.990s,0.990s}
+.side-menu{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;margin:0 -16px 0 0;padding:20px 16px 20px 0;scrollbar-width:none}
+.side-menu::-webkit-scrollbar{display:none}
+.side .sub{display:none}
+.side:hover .sub,.side:focus-within .sub{display:flex}
+.item{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#C7D3DA;font:500 14px 'Open Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;text-align:left}
+.item svg{flex:0 0 24px}
+.item:hover{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.item.on{color:#001F38;font-weight:700;border-radius:999px;background:#E9F1F5;border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #FFFFFF,0 10px 24px rgba(0,0,0,.22);transition:border-radius .18s ease,background .18s ease,margin .18s ease}
+.item.on:hover{background:#FFFFFF;color:#001F38}
+.side:not(:hover):not(:focus-within) .side-menu .item.on{width:auto;margin-right:-16px;border-radius:24px 0 0 24px;background:#E9F1F5;border-color:#E9F1F5;color:#001F38;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before,.side:not(:hover):not(:focus-within) .side-menu .item.on::after{content:"";position:absolute;right:-1px;width:20px;height:20px;background:transparent;pointer-events:none}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before{top:-21px;border-bottom-right-radius:20px;box-shadow:6px 6px 0 6px #E9F1F5}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::after{bottom:-21px;border-top-right-radius:20px;box-shadow:6px -6px 0 6px #E9F1F5}
+.ndot{position:absolute;left:31px;top:11px;width:9px;height:9px;border-radius:50%;background:#E88B00;border:2px solid #001F38}
+.side:hover .ndot,.side:focus-within .ndot{display:none}
+.sub{list-style:none;margin:2px 0 4px 25px;padding:0 0 0 14px;border-left:1px solid rgba(255,255,255,.14);flex-direction:column;gap:2px}
+.sub a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;color:#B9C3CA;text-decoration:none;font-size:14px;white-space:nowrap}
+.sub a::before{content:"";position:absolute;left:-14px;top:50%;width:10px;height:1px;background:rgba(255,255,255,.14)}
+.sub a:hover{color:#FFFFFF;background:rgba(255,255,255,.07)}
+.sub a.on{background:rgba(121,177,196,.22);color:#FFFFFF;font-weight:600}
+.badge{min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:700 12px 'Open Sans',sans-serif;background:#E88B00;color:#001F38}
+.m-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:85;height:50px;background:#001F38;box-shadow:0 -6px 18px rgba(0,31,56,.2);pointer-events:none}
+.m-bar::before{content:"";position:absolute;left:50%;top:-15px;width:68px;height:68px;margin-left:-34px;border-radius:50%;background:#001F38;box-shadow:0 -6px 16px rgba(0,31,56,.18)}
+.m-bar::after{content:"";position:absolute;left:50%;top:-4px;width:112px;height:22px;margin-left:-56px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:#001F38}
+.m-fab{display:none;position:fixed;left:50%;bottom:15px;transform:translateX(-50%);z-index:90;width:44px;height:44px;border-radius:50%;border:0;align-items:center;justify-content:center;background:#E9F1F5;color:#001F38;box-shadow:0 0 0 4px rgba(233,241,245,.18),0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 #FFFFFF;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.m-fab:hover{background:#FFFFFF;box-shadow:0 0 0 5px rgba(233,241,245,.24),0 6px 16px rgba(0,0,0,.36),inset 0 1px 0 #FFFFFF}
+.m-fab[aria-expanded="true"]{background:#E88B00;color:#001F38}
+.m-scrim{display:none;position:fixed;inset:0;z-index:70;width:100%;border:0;padding:0;background:rgba(0,31,56,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.side,.side:hover,.side:focus-within,.side .t,.side:hover .t,.side:focus-within .t{transition:none!important}.side-menu .item::after{animation:none!important;opacity:0!important}}
+@media (max-width:760px){
+.site-head{padding:8px 14px!important;gap:8px!important}
+.site-head img{height:50px!important}
+.h-hide-sm{display:none!important}
+.site-head .h-btn{min-height:42px;padding:0 14px;font-size:14px}
+.shell{height:auto}
+.stage{display:block;overflow:hidden;min-height:calc(100vh - 66px)}
+.content{overflow:visible;padding:18px 16px 92px!important;gap:16px!important}
+.page-h1{font-size:28px!important}
+.col{min-width:100%}
+.side-wrap{position:fixed;top:0;left:0;bottom:0;width:0;flex:none;z-index:80}
+.side,.side:hover,.side:focus-within{position:fixed;top:0;left:0;bottom:0;width:min(86vw,320px);padding:24px 16px 80px;transform:translateX(-105%);visibility:hidden;box-shadow:none;transition:transform .38s cubic-bezier(.4,0,.2,1),visibility 0s linear .38s}
+.side-wrap.open .side{transform:none;visibility:visible;box-shadow:24px 0 60px rgba(0,31,56,.35);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.side .t,.side:hover .t,.side:focus-within .t{opacity:1;transform:none;transition:none}
+.side .side-menu .item::after{display:none!important}
+.ndot,.side:hover .ndot,.side:focus-within .ndot{display:none}
+.m-bar{display:block}
+.m-fab{display:flex}
+.m-scrim{display:block}
+.side:not(:hover):not(:focus-within) .side-menu .item.on{width:100%;margin-right:0;border-radius:999px;background:#E9F1F5;border-color:rgba(255,255,255,.85);color:#001F38;box-shadow:inset 0 1px 0 #FFFFFF,0 10px 24px rgba(0,0,0,.22)}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before,.side:not(:hover):not(:focus-within) .side-menu .item.on::after{display:none}
+}
+
+/* content */
+.seg{display:inline-grid;grid-auto-flow:column;padding:4px;border-radius:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8)}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:#4F5A63;font:600 14px 'Open Sans',sans-serif;cursor:pointer}
+.seg button.on{background:#FFFFFF;color:#001F38;box-shadow:0 2px 6px rgba(0,31,56,.12)}
+.ctl{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,31,56,.14);background:rgba(255,255,255,.75);color:#001F38;font:14px 'Open Sans',sans-serif}
+.ctl::placeholder{color:#6B757D}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#4F5A63}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(0,31,56,.16);background:rgba(255,255,255,.7);color:#001F38;font:600 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none}
+.tool:hover{border-color:#001F38;color:#001F38}
+.tool.cta{background:#E88B00;border-color:#E88B00;color:#001F38;box-shadow:0 6px 18px rgba(232,139,0,.3)}
+.tool.cta:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:#4F5A63;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn:hover{color:#001F38;background:rgba(255,255,255,.7)}
+.board{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.col{flex:1 1 0;min-width:250px;display:flex;flex-direction:column;gap:12px}
+.col-head{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 8px 0 16px;border-radius:16px}
+.card{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(0,31,56,.07)}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;border-radius:10px;font:600 12px 'Open Sans',sans-serif}
+.s-orange{background:rgba(232,139,0,.16);color:#7E4800}
+.s-blue{background:rgba(121,177,196,.3);color:#0D3D54}
+.s-brown{background:rgba(165,42,42,.12);color:#A52A2A}
+.s-white{background:rgba(0,31,56,.07);color:#001F38}
+.c-date{background:rgba(255,255,255,.75);color:#001F38;font-weight:500}
+.track{height:8px;border-radius:999px;background:rgba(0,31,56,.08);overflow:hidden}
+.track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0D3D54,#79B1C4)}
+.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px}
+.meta dt{color:#4F5A63}.meta dd{margin:0;color:#001F38}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid rgba(0,31,56,.08)}
+.acts a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid rgba(0,31,56,.08);color:#001F38;font:600 12.5px 'Open Sans',sans-serif;text-decoration:none}
+.acts a:hover{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+.acts a.main{background:#E88B00;border-color:#E88B00;color:#001F38}
+.acts a.main:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.reply{border-left:3px solid #79B1C4;padding:8px 12px;border-radius:0 10px 10px 0;background:rgba(121,177,196,.16);font-size:13px;line-height:1.55;color:#001F38}
+.empty{border:1px dashed rgba(0,31,56,.2);border-radius:18px;padding:20px;text-align:center;color:#4F5A63;font-size:14px;background:rgba(255,255,255,.3)}
+main.content:has(.pop){z-index:200!important}
+main.content:has(.pop) .btn-compose{visibility:hidden}
+.addr-t th{text-align:left;font-size:12px;font-weight:700;color:#4F5A63;padding:10px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap}
+.addr-t td{padding:12px 10px;border-bottom:1px solid rgba(0,31,56,.06)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pm-msg{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-left:3px solid #E88B00}
+.pm-av{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#0D3D54;color:#FFFFFF;font-weight:700;font-size:14px}
+
+.addbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:14px;border:0;background:#001F38;color:#FFFFFF;font:600 15px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(0,31,56,.22)}
+.addbtn:hover{background:#0D3D54;color:#FFFFFF}
+.side-head{flex:0 0 auto;margin:12px 6px 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700;letter-spacing:.07em;color:#79B1C4;white-space:nowrap;min-height:26px}
+.side-portal{flex:0 0 auto;cursor:default;min-height:64px;margin-bottom:6px;padding-right:6px}
+.side-portal:hover{background:transparent}
+.sp-label{display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:#79B1C4}
+.side-select{min-height:38px;width:196px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0D3D54;color:#FFFFFF;font:600 14px 'Open Sans',sans-serif}
+.qt{width:100%;border-collapse:collapse;font-size:13.5px}
+.qt th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F5A63;padding:14px 14px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap;background:rgba(255,255,255,.35)}
+.qt td{padding:14px;color:#001F38;vertical-align:middle}
+.qt .rec{border-bottom:6px solid transparent}
+.qt .rec tr:first-child td{background:rgba(255,255,255,.5)}
+.qt .rec:hover tr td{background:rgba(255,255,255,.8)}
+.qt .prod td{padding:10px 14px 14px;background:rgba(255,255,255,.3);font-size:13.5px;border-bottom:1px solid rgba(0,31,56,.08)}
+.qt .rec tr:first-child td:first-child{border-radius:12px 0 0 0}
+.s-navy{background:#0D3D54;color:#FFFFFF}
+.file{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.85);border:1px solid rgba(165,42,42,.25);color:#A52A2A;font-size:12.5px;font-weight:600;text-decoration:none}
+.file:hover{border-color:#A52A2A;color:#A52A2A}
+.btn-s{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn-navy{background:#0D3D54;color:#FFFFFF}.btn-navy:hover{background:#001F38;color:#FFFFFF}
+.btn-sky{background:#79B1C4;color:#001F38}.btn-sky:hover{background:#0D3D54;color:#FFFFFF}
+.btn-line{background:rgba(255,255,255,.8);border:1px solid rgba(13,61,84,.35);color:#0D3D54}.btn-line:hover{background:#0D3D54;color:#FFFFFF}
+.pg{min-width:44px;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#001F38;font:700 14px 'Open Sans',sans-serif;cursor:pointer}
+.pg:hover{border-color:#0D3D54}
+.pg.on{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+button.btn-s{border:0;cursor:pointer;font-family:'Open Sans',sans-serif}
+.btn-s.btn-line{border:1px solid rgba(13,61,84,.35)}
+.btn-brown{background:rgba(255,255,255,.85);border:1px solid rgba(165,42,42,.45);color:#A52A2A}.btn-brown:hover{background:#A52A2A;color:#FFFFFF}
+.acts button{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid rgba(0,31,56,.08);color:#001F38;font:600 12.5px 'Open Sans',sans-serif;cursor:pointer}
+.acts button:hover{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+.acts button.main{background:#E88B00;border-color:#E88B00;color:#001F38}
+.acts button.main:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.pop-scrim{position:fixed;inset:0;z-index:120;background:rgba(0,31,56,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pop-fade .2s ease}
+.pop{position:fixed;z-index:121;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100vw - 48px));max-height:calc(100vh - 64px);display:flex;flex-direction:column;border-radius:22px;background:rgba(244,248,250,.92);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(0,31,56,.35);animation:pop-in .28s cubic-bezier(.22,1,.36,1)}
+@keyframes pop-fade{from{opacity:0}to{opacity:1}}
+@keyframes pop-in{from{opacity:0;transform:translate(-50%,-46%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.pop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 16px;border-bottom:1px solid rgba(0,31,56,.08);background:#0D3D54;color:#FFFFFF;border-radius:22px 22px 0 0}
+.pop-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;color:#79B1C4}
+.pop-title{margin:0;font-size:20px;font-weight:700;line-height:1.25}
+.pop-x{flex:0 0 40px;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pop-x:hover{background:#E88B00;color:#001F38}
+.pop-body{padding:18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.pop-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid rgba(0,31,56,.08)}
+.pop-sec{border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);padding:16px}
+.pop-sec h3{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#0D3D54}
+.pop-grid{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px 18px}
+.pop-grid dt{font-size:12px;font-weight:600;color:#4F5A63}
+.pop-grid dd{margin:2px 0 0;font-size:14px;font-weight:600;color:#001F38;overflow-wrap:anywhere}
+.pop-grid .wide{grid-column:1 / -1}
+.pop-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pop-table th{text-align:left;font-size:12px;font-weight:700;color:#4F5A63;padding:10px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap}
+.pop-table td{padding:12px 10px;border-bottom:1px solid rgba(0,31,56,.06)}
+.pop-table .num{text-align:right;white-space:nowrap}
+.pop-ok{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#0D3D54;color:#FFFFFF;font-weight:700}
+.pop-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pop-tl li{position:relative;padding:14px 16px 14px 20px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-left:4px solid #79B1C4}
+.fd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.fd{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95)}
+.fd.wide{grid-column:1 / -1}
+.fd > span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fd-ic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:rgba(121,177,196,.25);color:#0D3D54;display:inline-flex;align-items:center;justify-content:center}
+.fd-k{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#4F5A63;text-transform:uppercase}
+.fd-v{font-size:14.5px;font-weight:700;color:#001F38;overflow-wrap:anywhere}
+.fd-sub{font-size:13px;color:#4F5A63;overflow-wrap:anywhere}
+@media (max-width:760px){
+.pop{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;border-radius:22px 22px 0 0;animation:pop-up .32s cubic-bezier(.22,1,.36,1)}
+.pop-head{padding:16px}
+.pop-body{padding:14px}
+.pop-foot{padding:12px 14px 16px}
+.pop-foot .tool{flex:1 1 auto;justify-content:center}
+.pop-title{font-size:17px}
+@keyframes pop-up{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.pop,.pop-scrim{animation:none}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="zp-root"></div>
+<script id="zp-template" type="text/x-zp-template">
+<div class="shell" style="display: flex; flex-direction: column; background: #001F38">
+<header class="site-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 10px 48px; background: #FFFFFF; color: #001F38">
+<a href="index.html" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
+<nav aria-label="Site" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<a href="my-quotes-board.html" class="h-btn h-dark h-hide-sm">QUOTE REQUESTS</a>
+<button class="h-icon" aria-label="Documents"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="2" y="2" width="30" height="30" rx="10" fill="#7E869E" fill-opacity="0.25" stroke="#222222" stroke-width="2"></rect><path d="M12 11h10M12 17h10M12 23h5" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<button class="h-icon" aria-label="Account"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="10" r="6.5" fill="#001F38" stroke="#222222" stroke-width="2"></circle><path d="M3 32c1.5-5.5 7-9 14-9s12.5 3.5 14 9" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<button class="h-btn h-globe h-hide-sm"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="1.3"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2z"></path></svg>Global</button>
+<span style="display: inline-flex">
+<button class="h-btn h-out h-hide-sm"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#001F38" stroke-width="2" stroke-linecap="round"><path d="M1 2h18M1 8h18M1 14h18"></path></svg>ALL CATEGORIES</button>
+<button class="h-btn h-dark" style="border-radius: 0 6px 6px 0; margin-left: -6px">MAIN MENU<svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 7h16M1 13h16"></path></svg></button>
+</span>
+</nav>
+</header>
+
+<div class="stage">
+<span class="blob" aria-hidden="true" style="width: 620px; height: 620px; right: 6%; top: -220px; background: #79B1C4; opacity: 0.55"></span>
+<span class="blob" aria-hidden="true" style="width: 460px; height: 460px; left: 28%; bottom: -200px; background: #E88B00; opacity: 0.22"></span>
+<span class="blob" aria-hidden="true" style="width: 520px; height: 520px; right: -160px; bottom: 10%; background: #0D3D54; opacity: 0.22"></span>
+<span class="blob" aria-hidden="true" style="width: 380px; height: 380px; left: 34%; top: 18%; background: #79B1C4; opacity: 0.3"></span>
+
+<div class="{{ sideCls }}">
+<nav class="side" aria-label="Executive portal">
+<div class="side-profile" style="display: flex; align-items: center; gap: 14px; padding: 0 2px 16px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.12); white-space: nowrap">
+<span aria-hidden="true" style="flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; background: rgba(121,177,196,.25); border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px">FT</span>
+<span class="t" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Foued Tlijani</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #79B1C4">EXECUTIVE PORTAL</span></span>
+</div>
+<div class="item side-portal" title="Select portal"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"></path></svg><label class="t sp-label">SELECT PORTAL<select class="side-select" aria-label="Select portal"><option>Financials Portal</option><option>Logistics Portal</option><option>Marketing Portal</option><option>Procurement Portal</option><option selected>Sales Portal</option><option>TechHub Portal</option></select></label></div>
+<div class="side-menu">
+<sc-for list="{{ nav }}" as="g" hint-placeholder-count="10">
+<div>
+<sc-if value="{{ g.isHead }}" hint-placeholder-val="{{ false }}"><div class="side-head"><span class="t">{{ g.label }}</span></div></sc-if>
+<sc-if value="{{ g.isLink }}" hint-placeholder-val="{{ true }}">
+<a class="{{ g.cls }}" href="{{ g.href }}" aria-current="{{ g.current }}" title="{{ g.label }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ g.d }}"></path></svg><span class="t" style="flex: 1 1 auto">{{ g.label }}</span></a>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div class="side-sep" style="flex: 0 0 auto; height: 1px; margin: 10px 6px; background: rgba(255,255,255,.12)"></div>
+<a class="item side-out" href="#" title="Sign out"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10 12h11M17 8l4 4-4 4"></path></svg><span class="t">Sign out</span></a>
+</nav>
+</div>
+<sc-if value="{{ fabOpen }}" hint-placeholder-val="{{ false }}"><button class="m-scrim" aria-label="Close menu" onClick="{{ closeMenu }}"></button></sc-if>
+<div class="m-bar" aria-hidden="true"></div>
+<button class="m-fab" aria-label="{{ fabLabel }}" aria-expanded="{{ fabExp }}" onClick="{{ toggleMenu }}">
+<sc-if value="{{ fabClosed }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+<sc-if value="{{ fabOpen }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+</button>
+
+<main class="content" style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; padding: 26px 36px 36px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="#" class="muted" style="text-decoration: none">Executive portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><a href="#" class="muted" style="text-decoration: none">Sales portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Quote requests</span></nav>
+<h1 class="page-h1" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; color: #001F38; letter-spacing: -0.01em">Quote requests</h1>
+</div>
+<span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span class="muted" style="font-size: 13px; font-weight: 600">{{ summary }}</span>
+<span class="seg" role="tablist" aria-label="View"><button role="tab" class="{{ vBoard }}" aria-selected="{{ vBoardSel }}" onClick="{{ toBoard }}">Board</button><button role="tab" class="{{ vTable }}" aria-selected="{{ vTableSel }}" onClick="{{ toTable }}">Table</button></span>
+</span>
+</div>
+
+<div class="glass" style="border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px">
+<label class="lbl" style="flex: 3 1 280px">Search<input class="ctl" placeholder="Search By Customer, Req No..."></label>
+<label class="lbl" style="flex: 1 1 150px">Country<select class="ctl"><option>Country</option></select></label>
+<label class="lbl" style="flex: 1 1 150px">Status<select class="ctl"><option>Status</option><option>Open</option><option>Confirmed</option></select></label>
+<label class="lbl" style="flex: 1 1 120px">Year<select class="ctl"><option>Year</option><option>2026</option></select></label>
+<label class="lbl" style="flex: 1 1 130px">Month<select class="ctl"><option>Month</option></select></label>
+<label class="lbl" style="flex: 1 1 190px">Sort<select class="ctl"><option>Sort by Descending</option><option>Sort by Ascending</option></select></label>
+<button class="tool cta">Search</button>
+<button class="tool">Reset</button>
+</div>
+
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ true }}">
+<div class="glass" style="border-radius: 18px; overflow-x: auto">
+<zt-table class="qt">
+<zt-thead><zt-tr><zt-th scope="col">Req no</zt-th><zt-th scope="col">Incoterms</zt-th><zt-th scope="col">Customer</zt-th><zt-th scope="col" style="text-align: center">Quantity</zt-th><zt-th scope="col">Sales in charge</zt-th><zt-th scope="col">Quote stage</zt-th><zt-th scope="col">RFQ status</zt-th><zt-th scope="col">Quote</zt-th><zt-th scope="col">Actions</zt-th><zt-th scope="col">View</zt-th></zt-tr></zt-thead>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+<zt-tbody class="rec">
+<zt-tr>
+<zt-td><span style="display: block; font-weight: 700; color: #7E4800">{{ r.no }}</span><span class="muted" style="font-size: 12.5px">{{ r.date }}</span></zt-td>
+<zt-td>{{ r.inco }}</zt-td>
+<zt-td><span style="display: block; font-weight: 700">{{ r.customer }}</span><sc-if value="{{ r.org }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12.5px">{{ r.org }}</span></sc-if></zt-td>
+<zt-td style="text-align: center; font-weight: 600">{{ r.qty }}</zt-td>
+<zt-td>{{ r.sales }}</zt-td>
+<zt-td><span class="{{ r.stageCls }}">{{ r.stage }}</span></zt-td>
+<zt-td><span class="{{ r.rfqCls }}">{{ r.rfq }}</span></zt-td>
+<zt-td><sc-if value="{{ r.hasFile }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><a href="#" class="file"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7zM14 3v5h5"></path></svg>{{ r.file }}</a><span class="chip s-brown" style="min-height: 24px">Expired</span></span></sc-if><sc-if value="{{ r.noFile }}" hint-placeholder-val="{{ true }}"><span class="muted">—</span></sc-if></zt-td>
+<zt-td><sc-if value="{{ r.hasFile }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-direction: column; gap: 6px"><button class="btn-s btn-navy" onClick="{{ r.openQuote }}">View Quote details</button><button class="btn-s btn-sky" onClick="{{ r.openReviews }}">View Reviews</button></span></sc-if><sc-if value="{{ r.noFile }}" hint-placeholder-val="{{ true }}"><span class="muted">—</span></sc-if></zt-td>
+<zt-td><span style="display: flex; flex-direction: column; gap: 6px"><button class="btn-s btn-line" onClick="{{ r.openHistory }}">View History</button><button class="btn-s btn-line" onClick="{{ r.openFull }}">View Full Details</button></span></zt-td>
+</zt-tr>
+<zt-tr class="prod"><zt-td></zt-td><zt-td colSpan="9"><span style="font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #4F5A63; margin-right: 14px">PRODUCTS</span>{{ r.product }}</zt-td></zt-tr>
+</zt-tbody>
+</sc-for>
+</zt-table>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBoard }}" hint-placeholder-val="{{ false }}">
+<div class="board">
+<sc-for list="{{ columns }}" as="c" hint-placeholder-count="2">
+<section class="col" aria-label="{{ c.name }}">
+<div class="col-head glass"><h2 style="margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px">{{ c.name }}<span style="min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: rgba(0,31,56,.08); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{ c.count }}</span></h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ c.cards }}" as="r" hint-placeholder-count="3">
+<article class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span class="{{ r.rfqCls }}">{{ r.rfq }}</span><span class="chip c-date">{{ r.date }}</span><span style="flex: 1 1 0"></span><span style="font-size: 13px; font-weight: 700; color: #7E4800">{{ r.no }}</span></div>
+<div><span style="display: block; font-size: 15.5px; font-weight: 700">{{ r.customer }}</span><sc-if value="{{ r.org }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12.5px">{{ r.org }}</span></sc-if></div>
+<h3 style="margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: #001F38">{{ r.product }}</h3>
+<dl class="meta"><dt>Quantity</dt><dd>{{ r.qty }}</dd><dt>Incoterms</dt><dd>{{ r.inco }}</dd><dt>Sales in charge</dt><dd>{{ r.sales }}</dd></dl>
+<sc-if value="{{ r.hasFile }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><a href="#" class="file">{{ r.file }}</a><span class="chip s-brown" style="min-height: 24px">Expired</span></div></sc-if>
+<div class="acts"><sc-if value="{{ r.hasFile }}" hint-placeholder-val="{{ false }}"><button class="main" onClick="{{ r.openQuote }}">View Quote details</button><button onClick="{{ r.openReviews }}">View Reviews</button></sc-if><button onClick="{{ r.openHistory }}">View History</button><button onClick="{{ r.openFull }}">View Full Details</button></div>
+</article>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<nav aria-label="Pagination" style="display: flex; justify-content: center; gap: 8px; padding-top: 4px">
+<sc-for list="{{ pages }}" as="p" hint-placeholder-count="3"><button class="{{ p.cls }}" aria-current="{{ p.current }}" onClick="{{ p.go }}">{{ p.n }}</button></sc-for>
+<button class="pg" onClick="{{ next }}">Next</button>
+</nav>
+<sc-if value="{{ mOpen }}" hint-placeholder-val="{{ false }}">
+<div class="pop-scrim" onClick="{{ closeModal }}"></div>
+<div class="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+<div class="pop-head">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="pop-kicker">{{ mKicker }}</span><h2 id="pop-title" class="pop-title">{{ mTitle }}</h2></div>
+<button class="pop-x" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div class="pop-body">
+
+<sc-if value="{{ mQuote }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px"><span style="font-size: 20px; font-weight: 700; color: #7E4800">{{ q.num }}</span><span class="chip s-blue">{{ q.stage }}</span></div>
+<sc-for list="{{ q.sections }}" as="sec" hint-placeholder-count="3">
+<section class="pop-sec"><h3>{{ sec.title }}</h3>
+<dl class="pop-grid"><sc-for list="{{ sec.fields }}" as="f" hint-placeholder-count="6"><div class="{{ f.cls }}"><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div></sc-for></dl>
+</section>
+</sc-for>
+<section class="pop-sec"><h3>Quoted Items</h3>
+<div style="overflow-x: auto"><zt-table class="pop-table"><zt-thead><zt-tr><zt-th scope="col">#</zt-th><zt-th scope="col">Product</zt-th><zt-th scope="col">SKU</zt-th><zt-th scope="col" class="num">Qty</zt-th><zt-th scope="col" class="num">List Price (€)</zt-th><zt-th scope="col" class="num">Total (€)</zt-th></zt-tr></zt-thead>
+<zt-tbody><sc-for list="{{ q.items }}" as="it" hint-placeholder-count="1"><zt-tr><zt-td>{{ it.n }}</zt-td><zt-td style="font-weight: 600; min-width: 220px">{{ it.product }}</zt-td><zt-td>{{ it.sku }}</zt-td><zt-td class="num">{{ it.qty }}</zt-td><zt-td class="num">{{ it.price }}</zt-td><zt-td class="num" style="font-weight: 700">{{ it.total }}</zt-td></zt-tr></sc-for></zt-tbody></zt-table></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ mReviews }}" hint-placeholder-val="{{ false }}">
+<div class="pop-ok"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>All Departments Approved</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px">
+<sc-for list="{{ rev.list }}" as="d" hint-placeholder-count="3">
+<article class="card" style="padding: 16px; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">{{ d.dept }}</h3><span class="chip s-navy" style="min-height: 26px">✓ Approved</span></div>
+<p class="muted" style="margin: 0; font-size: 13.5px; font-style: italic">{{ d.comment }}</p>
+<div style="display: flex; flex-direction: column; gap: 2px; font-size: 13px; padding-top: 8px; border-top: 1px solid rgba(0,31,56,.08)"><span>By: <strong>{{ d.by }}</strong></span><span class="muted">{{ d.at }}</span></div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ mHistory }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ hasHist }}" hint-placeholder-val="{{ true }}">
+<ol class="pop-tl">
+<sc-for list="{{ hist }}" as="h" hint-placeholder-count="4">
+<li>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong style="font-size: 14.5px">{{ h.name }}</strong><span class="{{ h.deptCls }}" style="min-height: 24px">{{ h.dept }}</span><span class="muted" style="font-size: 12.5px; margin-left: auto">{{ h.ref }} · {{ h.date }}</span></div>
+<p style="margin: 6px 0 8px; font-size: 14px; line-height: 1.55">{{ h.comment }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px"><span class="muted">{{ h.product }}</span><a href="#" class="file" style="margin-left: auto">{{ h.prev }}</a></div>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{ noHist }}" hint-placeholder-val="{{ false }}"><div class="empty" style="padding: 36px 16px">No follow-ups found.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ mFull }}" hint-placeholder-val="{{ false }}">
+<div class="fd-grid">
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7zM14 3v5h5"></path></svg></span><span><span class="fd-k">Request No</span><span class="fd-v" style="color: #7E4800">{{ fd.no }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span><span><span class="fd-k">Created Date</span><span class="fd-v">{{ fd.created }}</span></span></div>
+<div class="fd wide"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><span class="fd-k">Customer Details</span><span class="fd-v">{{ fd.name }}</span><span class="fd-sub">{{ fd.email }}</span><sc-if value="{{ fd.phone }}" hint-placeholder-val="{{ true }}"><span class="fd-sub">{{ fd.phone }}</span></sc-if></span></div>
+<div class="fd wide"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"></path></svg></span><span><span class="fd-k">Product Details · Product Name</span><span class="fd-v">{{ fd.product }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span><span class="fd-k">Sales In Charge</span><span class="fd-v">{{ fd.sales }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.5 2.5 4.5-5"></path></svg></span><span><span class="fd-k">Status</span><span class="{{ fd.statusCls }}" style="min-height: 26px; margin-top: 2px">{{ fd.status }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"></path></svg></span><span><span class="fd-k">Supplier</span><span class="fd-v">{{ fd.supplier }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4"></path></svg></span><span><span class="fd-k">Company</span><span class="fd-v">{{ fd.company }}</span></span></div>
+<div class="fd wide"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span><span class="fd-k">Subject</span><span class="fd-v">{{ fd.subject }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"></path></svg></span><span><span class="fd-k">Quantity</span><span class="fd-v">{{ fd.qty }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg></span><span><span class="fd-k">Target Price</span><span class="fd-v">{{ fd.target }}</span></span></div>
+<div class="fd wide"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"></path></svg></span><span><span class="fd-k">Message</span><span class="fd-v" style="font-weight: 500">{{ fd.message }}</span></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h4"></path></svg></span><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><span class="fd-k">Quote</span>
+<sc-if value="{{ fd.hasQuote }}" hint-placeholder-val="{{ false }}"><span class="chip s-brown" style="min-height: 24px">Quote {{ fd.quote }}</span><a href="#" class="btn-s btn-brown">Download Quote (Expired)</a></sc-if>
+<sc-if value="{{ fd.noQuote }}" hint-placeholder-val="{{ true }}"><span class="fd-v">—</span></sc-if></span></div>
+<div class="fd"><span class="fd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg></span><span><span class="fd-k">Invoice</span><span class="fd-v">{{ fd.invoice }}</span></span></div>
+</div>
+</sc-if>
+
+</div>
+<div class="pop-foot"><button class="tool" onClick="{{ closeModal }}">Close</button></div>
+</div>
+</sc-if>
+</main>
+</div>
+</div>
+</script>
+<script id="zp-logic" type="text/x-zp-logic">
+const DATA = {"nav": [{"label": "Dashboard", "d": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"}, {"label": "My Profile", "d": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"}, {"head": "Sales portal menus"}, {"label": "Customers", "d": "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2"}, {"label": "Orders Details", "d": "M3 4h2l2.4 11h11l2.1-8H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"}, {"label": "Prospects", "d": "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"}, {"label": "Quote Requests", "d": "M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4", "on": true, "href": "executive-quote-requests.html"}, {"label": "Tenders", "d": "M8 4h8v3H8zM6 5.5H5v15h14v-15h-1M8.5 11h7M8.5 14.5h7M8.5 18h4"}, {"label": "ZP Meetings", "d": "M4 5h12v9H8l-4 3zM20 9v9l-3-2h-6"}, {"head": "Messaging"}, {"label": "Message to Customer", "d": "M12 4c4.4 0 8 2.9 8 6.5S16.4 17 12 17c-.9 0-1.8-.1-2.6-.4L5 18.5l1.2-3.4C4.8 13.9 4 12.3 4 10.5 4 6.9 7.6 4 12 4z", "href": "message-to-customer.html"}, {"label": "Message to Zillion Parts", "d": "M3 6h18v12H3zM3 7l9 6 9-6", "href": "message-to-zillion-parts.html"}], "rows": [{"no": "Q-1786", "date": "08/10/2026", "inco": "Ex Works", "customer": "Foued Tlijani", "org": "tunisia", "qty": "24", "sales": "Sales Portal Zillion Italy", "stage": "Final Quote", "rfq": "Confirmed", "file": "Initial_QT_256T-9-1.pdf", "product": "FIBER LASER CUTTING"}, {"no": "Q-1785", "date": "29/09/2026", "inco": "—", "customer": "Abdul Hakeem", "org": "", "qty": "435", "sales": "Sales Portal Zillion Italy", "stage": "Final Quote", "rfq": "Confirmed", "file": "qt_256t-9-1.pdf", "product": "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire"}, {"no": "Q-1774", "date": "04/06/2026", "inco": "—", "customer": "EMANUELE PINCI", "org": "", "qty": "1", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "Cat 320d 320c 320d2 326c Hydraulic Digger Used 320 Caterpillar Excavator"}, {"no": "Q-1771", "date": "03/06/2026", "inco": "—", "customer": "CEANELLE REBULTAN", "org": "", "qty": "55", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "Aluminium Hand Former for Glove Dipping Line"}, {"no": "Q-1768", "date": "29/05/2026", "inco": "Ex Works", "customer": "Aymen", "org": "ZillionParts", "qty": "10", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "Power Supply Module"}, {"no": "Q-1765", "date": "29/05/2026", "inco": "—", "customer": "Ranga Dias", "org": "", "qty": "1", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "Videojet 2120 Large Charater Marking LCM 807 Double Printhead Printing System 404246 Inkjet Case Coding Carton Printer"}, {"no": "Q-1762", "date": "28/05/2026", "inco": "Ex Works", "customer": "Degu", "org": "Waliya", "qty": "01", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "JOWMOMBRIN"}, {"no": "Q-1759", "date": "25/05/2026", "inco": "—", "customer": "Diego Dese", "org": "", "qty": "1", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "2 Ton 3 Ton Mini Crawler Hydraulic Excavator Diesel Excavator Construction Machinery Farm Excavator Engineering Machinery 30 percent"}, {"no": "Q-1756", "date": "25/05/2026", "inco": "CIF", "customer": "fojja fojja", "org": "zp", "qty": "12", "sales": "fojja fojja", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "quote test"}, {"no": "Q-1753", "date": "24/05/2026", "inco": "CIF", "customer": "test", "org": "OMD EMEA", "qty": "3", "sales": "—", "stage": "Initial Quote", "rfq": "Open", "file": "", "product": "3"}], "details": {"Q-1786": {"quote": {"num": "Q-2026-1786", "stage": "Final Quote", "sections": [{"title": "Quote Details", "fields": [["Quote Number", "Q-2026-1786"], ["Incoterms", "Ex Works"], ["Valid Until", "2026-11-07"], ["Created Date", "2026-10-08"], ["Quote Amount", "€ 1320.00"], ["Currency", "EUR"], ["Department", "-None-"], ["Sender", "—"]]}, {"title": "Quote Information", "fields": [["Account Name", "tunisia"], ["Contact Name", "Abdul Hakeem"], ["Quote Stage", "Final Quote"], ["Status", "Draft"], ["Billing Address", "Thadathil (H) vailathir chilavil Ponmundam PO, Tirur, Kerala, India"], ["Shipping Address", "Thadathil (H) vailathir chilavil Ponmundam PO, Tirur, Kerala, India"]]}, {"title": "Procurement & Logistics Details", "fields": [["Total Margin", "—"], ["ETA", "—"], ["Supplier Quote Ref", "—"], ["HS Code Import", "—"], ["Supplier Validity", "—"], ["HS Code Export", "—"], ["Est. Freight Cost", "€ 0.00"], ["Dimensions", "—"], ["Freight Included", "No"], ["Weight", "—"], ["Departure Port", "—"], ["Arrival Port", "—"], ["Installation", "No"], ["Name Plate", "—"]]}], "items": [["1", "FIBER LASER CUTTING", "—", "24", "55.00", "1320.00"]]}, "reviews": {"num": "Q-2026-1786", "list": [{"dept": "Financials", "by": "Monica Lungu", "at": "2026-10-08 10:23:10", "comment": "No comment provided yet."}, {"dept": "Logistics", "by": "Boris Poscic", "at": "2026-10-08 10:22:51", "comment": "No comment provided yet."}, {"dept": "Tech Hub", "by": "oussama garci", "at": "2026-10-08 10:23:44", "comment": "No comment provided yet."}]}, "history": [["Q-1786", "08/10/2026", "Foued Tlijani", "Customer", "FIBER LASER CUTTING", "The customer has confirmed the quote order from the Customer Portal.", "Initial_QT_256T-9-1.pdf"], ["Q-1786", "08/10/2026", "Sales Team", "Sales", "FIBER LASER CUTTING", "Quote email and attachments successfully dispatched to hakeem@gmail.com", "Initial_QT_256T-9-1.pdf"], ["Q-1786", "08/10/2026", "Foued Tlijani", "Customer", "FIBER LASER CUTTING", "The customer has confirmed the quote order from the Customer Portal.", "Initial_QT_256T-9-1.pdf"], ["Q-1786", "08/10/2026", "Sales Team", "Sales", "FIBER LASER CUTTING", "Quote email and attachments successfully dispatched to hakeem@gmail.com", "Initial_QT_256T-9-1.pdf"]], "full": {"no": "Q-1786", "created": "08/10/2026", "name": "Foued Tlijani", "email": "hakeem@gmail.com", "phone": "216-1234567890", "product": "FIBER LASER CUTTING", "sales": "Sales Portal Zillion Italy", "status": "Confirmed", "supplier": "—", "company": "tunisia", "subject": "New Quote Request - FIBER LASER CUTTING", "qty": "24", "target": "—", "message": "442", "quote": "Expired", "invoice": "—"}}, "Q-1785": {"quote": {"num": "Q-2026-1785", "stage": "Final Quote", "sections": [{"title": "Quote Details", "fields": [["Quote Number", "Q-2026-1785"], ["Incoterms", "DDP"], ["Valid Until", "2026-10-30"], ["Created Date", "2026-09-29"], ["Quote Amount", "€ 444.84"], ["Currency", "EUR"], ["Department", "-None-"], ["Sender", "—"]]}, {"title": "Quote Information", "fields": [["Account Name", "Abdul Hakeem"], ["Contact Name", "Abdul Hakeem"], ["Quote Stage", "Final Quote"], ["Status", "Draft"], ["Billing Address", "Thadathil (H) vailathir chilavil Ponmundam PO, Tirur, Kerala, India"], ["Shipping Address", "Thadathil (H) vailathir chilavil Ponmundam PO, Tirur, Kerala, India"]]}, {"title": "Procurement & Logistics Details", "fields": [["Total Margin", "—"], ["ETA", "—"], ["Supplier Quote Ref", "—"], ["HS Code Import", "—"], ["Supplier Validity", "—"], ["HS Code Export", "—"], ["Est. Freight Cost", "€ 0.00"], ["Dimensions", "—"], ["Freight Included", "No"], ["Weight", "—"], ["Departure Port", "—"], ["Arrival Port", "—"], ["Installation", "No"], ["Name Plate", "—"]]}], "items": [["1", "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "ZIKALqekCeYsOO", "4", "111.21", "444.84"]]}, "reviews": {"num": "Q-2026-1785", "list": [{"dept": "Financials", "by": "Monica Lungu", "at": "2026-10-08 09:57:30", "comment": "No comment provided yet."}, {"dept": "Logistics", "by": "Boris Poscic", "at": "2026-10-08 09:57:52", "comment": "No comment provided yet."}, {"dept": "Tech Hub", "by": "oussama garci", "at": "2026-10-08 09:57:00", "comment": "No comment provided yet."}]}, "history": [["Q-1785", "29/09/2026", "Abdul Hakeem", "Customer", "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "The customer has confirmed the quote order from the Customer Portal.", "qt_256t-9-1.pdf"], ["Q-1785", "29/09/2026", "Sales Team", "Sales", "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "Quote email and attachments successfully dispatched to abdul@zillionparts.com", "qt_256t-9-1.pdf"]], "full": {"no": "Q-1785", "created": "29/09/2026", "name": "Abdul Hakeem", "email": "abdul@zillionparts.com", "phone": "91-09895393695", "product": "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "sales": "Sales Portal Zillion Italy", "status": "Confirmed", "supplier": "Guda Wire And Cable", "company": "—", "subject": "New Quote Request - Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "qty": "435", "target": "—", "message": "zFdsfdsfvdsv dsv d f", "quote": "Expired", "invoice": "—"}}, "Q-1774": {"history": [["Q-1774", "04/06/2026", "EMANUELE PINCI", "Customer", "Cat 320d 320c 320d2 326c Hydraulic Digger Used 320 Caterpillar Excavator", "Quote request submitted from the Customer Portal.", "—"], ["Q-1774", "04/06/2026", "Sales Team", "Sales", "Cat 320d 320c 320d2 326c Hydraulic Digger Used 320 Caterpillar Excavator", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1774", "created": "04/06/2026", "name": "EMANUELE PINCI", "email": "E.PINCI@MASAPI.IT", "phone": "3296725051", "product": "Cat 320d 320c 320d2 326c Hydraulic Digger Used 320 Caterpillar Excavator", "sales": "—", "status": "Open", "supplier": "China Machinery Trading Limited", "company": "—", "subject": "New Quote Request - Cat 320d 320c 320d2 326c Hydraulic Digger Used 320 Caterpillar Excavator", "qty": "1", "target": "—", "message": "—", "quote": "", "invoice": "—"}}, "Q-1771": {"history": [["Q-1771", "03/06/2026", "CEANELLE REBULTAN", "Customer", "Aluminium Hand Former for Glove Dipping Line", "Quote request submitted from the Customer Portal.", "—"], ["Q-1771", "03/06/2026", "Sales Team", "Sales", "Aluminium Hand Former for Glove Dipping Line", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1771", "created": "03/06/2026", "name": "CEANELLE REBULTAN", "email": "rebultancean@gmail.com", "phone": "63-09484193764", "product": "Aluminium Hand Former for Glove Dipping Line", "sales": "—", "status": "Open", "supplier": "Dipping Industries Shanghai Co Ltd", "company": "—", "subject": "New Quote Request - Aluminium Hand Former for Glove Dipping Line", "qty": "55", "target": "—", "message": "55 pairs, Shipping to Philippines", "quote": "", "invoice": "—"}}, "Q-1768": {"history": [["Q-1768", "29/05/2026", "Aymen", "Customer", "Power Supply Module", "Quote request submitted from the Customer Portal.", "—"], ["Q-1768", "29/05/2026", "Sales Team", "Sales", "Power Supply Module", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1768", "created": "29/05/2026", "name": "Aymen", "email": "aymen.soltane@zillionpartsss.com", "phone": "23107098", "product": "Power Supply Module", "sales": "—", "status": "Open", "supplier": "—", "company": "ZillionParts", "subject": "New Quote Request - Power Supply Module", "qty": "10", "target": "—", "message": "—", "quote": "", "invoice": "—"}}, "Q-1765": {"history": [["Q-1765", "29/05/2026", "Ranga Dias", "Customer", "Videojet 2120 Large Charater Marking LCM 807 Double Printhead Printing System 404246 Inkjet Case Coding Carton Printer", "Quote request submitted from the Customer Portal.", "—"], ["Q-1765", "29/05/2026", "Sales Team", "Sales", "Videojet 2120 Large Charater Marking LCM 807 Double Printhead Printing System 404246 Inkjet Case Coding Carton Printer", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1765", "created": "29/05/2026", "name": "Ranga Dias", "email": "RDias@ametalin.com", "phone": "0422261981", "product": "Videojet 2120 Large Charater Marking LCM 807 Double Printhead Printing System 404246 Inkjet Case Coding Carton Printer", "sales": "—", "status": "Open", "supplier": "Zhongshan Hongli Handware Store Individul", "company": "—", "subject": "New Quote Request - Videojet 2120 Large Charater Marking LCM 807 Double Printhead Printing System 404246 Inkjet Case Coding Carton Printer", "qty": "1", "target": "—", "message": "Send me a quotation for 807 Head only with shipping charges to Australia", "quote": "", "invoice": "—"}}, "Q-1762": {"history": [["Q-1762", "28/05/2026", "Degu", "Customer", "JOWMOMBRIN", "Quote request submitted from the Customer Portal.", "—"], ["Q-1762", "28/05/2026", "Sales Team", "Sales", "JOWMOMBRIN", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1762", "created": "28/05/2026", "name": "Degu", "email": "gdeguylw@gmail.com", "phone": "251-2510910155614", "product": "JOWMOMBRIN", "sales": "—", "status": "Open", "supplier": "—", "company": "Waliya", "subject": "New Quote Request - JOWMOMBRIN", "qty": "01", "target": "—", "message": "—", "quote": "", "invoice": "—"}}, "Q-1759": {"history": [["Q-1759", "25/05/2026", "Diego Dese", "Customer", "2 Ton 3 Ton Mini Crawler Hydraulic Excavator Diesel Excavator Construction Machinery Farm Excavator Engineering Machinery 30 percent", "Quote request submitted from the Customer Portal.", "—"], ["Q-1759", "25/05/2026", "Sales Team", "Sales", "2 Ton 3 Ton Mini Crawler Hydraulic Excavator Diesel Excavator Construction Machinery Farm Excavator Engineering Machinery 30 percent", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1759", "created": "25/05/2026", "name": "Diego Dese", "email": "diegodalese@gmail.com", "phone": "", "product": "2 Ton 3 Ton Mini Crawler Hydraulic Excavator Diesel Excavator Construction Machinery Farm Excavator Engineering Machinery 30 percent", "sales": "—", "status": "Open", "supplier": "Jining VOTE Machinery Technology Co Ltd", "company": "—", "subject": "New Quote Request - 2 Ton 3 Ton Mini Crawler Hydraulic Excavator Diesel Excavator Construction Machinery Farm Excavator Engineering Machinery 30 percent", "qty": "1", "target": "—", "message": "—", "quote": "", "invoice": "—"}}, "Q-1756": {"history": [["Q-1756", "25/05/2026", "fojja fojja", "Customer", "quote test", "Quote request submitted from the Customer Portal.", "—"], ["Q-1756", "25/05/2026", "Sales Team", "Sales", "quote test", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1756", "created": "25/05/2026", "name": "fojja fojja", "email": "fojja.hamza@gmail.com", "phone": "216-123456789", "product": "quote test", "sales": "fojja fojja", "status": "Open", "supplier": "—", "company": "zp", "subject": "New Quote Request - quote test", "qty": "12", "target": "—", "message": "—", "quote": "", "invoice": "—"}}, "Q-1753": {"history": [["Q-1753", "24/05/2026", "test", "Customer", "3", "Quote request submitted from the Customer Portal.", "—"], ["Q-1753", "24/05/2026", "Sales Team", "Sales", "3", "Request received and assigned to the sales team for supplier check.", "—"]], "full": {"no": "Q-1753", "created": "24/05/2026", "name": "test", "email": "waleed.nafie@omc.com", "phone": "93-333333333", "product": "3", "sales": "—", "status": "Open", "supplier": "—", "company": "OMD EMEA", "subject": "New Quote Request - 3", "qty": "3", "target": "—", "message": "—", "quote": "", "invoice": "—"}}}};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let small = false;
+    try { small = window.matchMedia('(max-width: 760px)').matches; } catch (err) {}
+    this.state = { view: 'board', page: 1 };
+  }
+  renderVals() {
+    const s = this.state;
+    const stageCls = { 'Final Quote': 'chip s-blue', 'Initial Quote': 'chip s-white' };
+    const rfqCls = { 'Confirmed': 'chip s-navy', 'Open': 'chip s-orange' };
+    const D = DATA.details || {};
+    const open = (type, no) => () => this.setState({ modal: { type: type, no: no } });
+    const rows = DATA.rows.map(r => Object.assign({}, r, {
+      stageCls: stageCls[r.stage], rfqCls: rfqCls[r.rfq], hasFile: !!r.file, noFile: !r.file,
+      openQuote: open('quote', r.no), openReviews: open('reviews', r.no), openHistory: open('history', r.no), openFull: open('full', r.no)
+    }));
+    const columns = ['Initial Quote', 'Final Quote'].map(n => {
+      const cards = rows.filter(r => r.stage === n);
+      return { name: n, count: cards.length, cards: cards };
+    });
+    const nav = DATA.nav.map(g => g.head
+      ? { isHead: true, isLink: false, label: g.head.toUpperCase() }
+      : { isHead: false, isLink: true, label: g.label, d: g.d, href: g.href || '#', cls: 'item' + (g.on ? ' on' : ''), current: g.on ? 'page' : 'false' });
+    const isTable = s.view === 'table';
+    const m = s.modal || null, det = m ? (D[m.no] || {}) : {};
+    return {
+      mOpen: !!m, mQuote: !!m && m.type === 'quote', mReviews: !!m && m.type === 'reviews', mHistory: !!m && m.type === 'history', mFull: !!m && m.type === 'full',
+      mKicker: m ? ({ quote: 'QUOTE DETAILS', reviews: 'DEPARTMENT REVIEWS', history: 'COMMENTS & STATUS HISTORY', full: 'QUOTE DETAILS PREVIEW' })[m.type] : '',
+      mTitle: m ? ({ quote: (det.quote || {}).num || m.no, reviews: (det.reviews || {}).num || m.no, history: 'Quote ' + m.no, full: 'Request ' + m.no })[m.type] : '',
+      q: det.quote ? { num: det.quote.num, stage: det.quote.stage,
+        sections: det.quote.sections.map(sec => ({ title: sec.title, fields: sec.fields.map(f => ({ k: f[0], v: f[1], cls: /Address/.test(f[0]) ? 'wide' : '' })) })),
+        items: det.quote.items.map(i => ({ n: i[0], product: i[1], sku: i[2], qty: i[3], price: i[4], total: i[5] })) } : { sections: [], items: [] },
+      rev: det.reviews || { list: [] },
+      hist: (det.history || []).map(h => ({ ref: h[0], date: h[1], name: h[2], dept: h[3], product: h[4], comment: h[5], prev: h[6], deptCls: h[3] === 'Sales' ? 'chip s-navy' : 'chip s-blue' })),
+      hasHist: (det.history || []).length > 0, noHist: !(det.history || []).length,
+      fd: det.full ? Object.assign({}, det.full, { statusCls: det.full.status === 'Confirmed' ? 'chip s-navy' : 'chip s-orange', hasQuote: !!det.full.quote, noQuote: !det.full.quote }) : {},
+      closeModal: () => this.setState({ modal: null }),
+      nav: nav, rows: rows, columns: columns,
+      summary: 'Page ' + s.page + ' of 3 · ' + rows.length + ' requests shown',
+      isTable: isTable, isBoard: !isTable,
+      vTable: isTable ? 'on' : '', vBoard: isTable ? '' : 'on',
+      vTableSel: isTable ? 'true' : 'false', vBoardSel: isTable ? 'false' : 'true',
+      toTable: () => this.setState({ view: 'table' }), toBoard: () => this.setState({ view: 'board' }),
+      pages: [1, 2, 3].map(n => ({ n: n, cls: 'pg' + (n === s.page ? ' on' : ''), current: n === s.page ? 'page' : 'false', go: () => this.setState({ page: n }) })),
+      next: () => this.setState({ page: s.page < 3 ? s.page + 1 : 3 })
+    };
+  }
+}
+const __rv = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const self = this, open = !!(this.state && this.state.menuOpen);
+  return Object.assign(__rv.call(this), {
+    sideCls: 'side-wrap' + (open ? ' open' : ''),
+    fabOpen: open, fabClosed: !open, fabExp: open ? 'true' : 'false', fabLabel: open ? 'Close menu' : 'Open menu',
+    toggleMenu: () => self.setState({ menuOpen: !open }),
+    closeMenu: () => self.setState({ menuOpen: false })
+  });
+};
+</script>
+<script src="assets/zp-runtime.js"></script>
+</body>
+</html>

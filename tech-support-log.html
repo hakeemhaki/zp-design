@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech. Support Log – Zillion Parts</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#001F38;font-family:'Open Sans',Helvetica,Arial,sans-serif;color:#001F38}
+button,input,select,textarea{font-family:'Open Sans',Helvetica,Arial,sans-serif}
+a{color:#0D3D54}a:hover{color:#E88B00}
+.h-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:6px;font:500 16px 'Open Sans',Helvetica,Arial,sans-serif;text-decoration:none;cursor:pointer;border:2px solid #001F38;background:#fff;color:#001F38}
+.h-dark{background:#001F38;color:#fff}.h-dark:hover{background:#0D3D54;border-color:#0D3D54;color:#fff}
+.h-out{font-weight:700;border-radius:6px 0 0 6px}.h-out:hover{background:#F3F5F7}
+.h-globe{border-radius:999px;border-width:1.5px;padding:0 14px 0 4px;color:#333;font-weight:400;min-height:44px}.h-globe:hover{background:#F3F5F7}
+.h-icon{width:44px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;border-radius:6px}.h-icon:hover{background:#F3F5F7}
+.muted{color:#4F5A63}
+
+/* stage + glass */
+.shell{height:100vh}
+.stage{position:relative;display:flex;flex:1 1 auto;min-height:0;overflow:hidden;background:linear-gradient(90deg,#E9F1F5 0%,#EEF4F7 40%,#F5F8FA 70%,#E6EEF2 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 32px rgba(0,31,56,.08)}
+
+/* collapsible sidebar */
+.content{overflow-y:auto}
+.side-wrap{position:relative;flex:0 0 84px;z-index:30}
+.side{position:absolute;top:0;left:0;bottom:0;width:84px;overflow:hidden;display:flex;flex-direction:column;gap:4px;padding:22px 16px 20px;background:#001F38;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);color:#FFFFFF;transition:width .38s cubic-bezier(.4,0,.2,1),box-shadow .38s ease;will-change:width}
+.side:hover,.side:focus-within{width:304px;box-shadow:28px 0 60px rgba(0,31,56,.3);transition:width .62s cubic-bezier(.22,1,.36,1) .12s,box-shadow .62s ease .12s}
+.side .t{opacity:0;transform:translateX(-8px);white-space:nowrap;transition:opacity .12s ease,transform .12s ease}
+.side:hover .t,.side:focus-within .t{opacity:1;transform:none;transition:opacity .4s ease .5s,transform .5s cubic-bezier(.22,1,.36,1) .5s}
+.side:hover .side-menu .item::after,.side:focus-within .side-menu .item::after{content:"";position:absolute;left:51px;top:50%;height:10px;margin-top:-5px;width:46%;border-radius:6px;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.06) 100%);background-size:220% 100%;animation:zp-skel .95s ease-in-out .16s both}
+.side:hover .side-menu .item.on::after,.side:focus-within .side-menu .item.on::after{background:linear-gradient(90deg,rgba(0,31,56,.06) 0%,rgba(0,31,56,.18) 50%,rgba(0,31,56,.06) 100%);background-size:220% 100%}
+@keyframes zp-skel{0%{opacity:0;background-position:120% 0}18%{opacity:1}62%{opacity:1;background-position:-20% 0}100%{opacity:0;background-position:-60% 0}}
+.side:hover .side-menu > div:nth-child(1) .item::after,.side:focus-within .side-menu > div:nth-child(1) .item::after{animation-delay:0.160s;width:52%}
+.side:hover .side-menu > div:nth-child(1) .t,.side:focus-within .side-menu > div:nth-child(1) .t{transition-delay:0.500s,0.500s}
+.side:hover .side-menu > div:nth-child(2) .item::after,.side:focus-within .side-menu > div:nth-child(2) .item::after{animation-delay:0.195s;width:40%}
+.side:hover .side-menu > div:nth-child(2) .t,.side:focus-within .side-menu > div:nth-child(2) .t{transition-delay:0.535s,0.535s}
+.side:hover .side-menu > div:nth-child(3) .item::after,.side:focus-within .side-menu > div:nth-child(3) .item::after{animation-delay:0.230s;width:58%}
+.side:hover .side-menu > div:nth-child(3) .t,.side:focus-within .side-menu > div:nth-child(3) .t{transition-delay:0.570s,0.570s}
+.side:hover .side-menu > div:nth-child(4) .item::after,.side:focus-within .side-menu > div:nth-child(4) .item::after{animation-delay:0.265s;width:46%}
+.side:hover .side-menu > div:nth-child(4) .t,.side:focus-within .side-menu > div:nth-child(4) .t{transition-delay:0.605s,0.605s}
+.side:hover .side-menu > div:nth-child(5) .item::after,.side:focus-within .side-menu > div:nth-child(5) .item::after{animation-delay:0.300s;width:62%}
+.side:hover .side-menu > div:nth-child(5) .t,.side:focus-within .side-menu > div:nth-child(5) .t{transition-delay:0.640s,0.640s}
+.side:hover .side-menu > div:nth-child(6) .item::after,.side:focus-within .side-menu > div:nth-child(6) .item::after{animation-delay:0.335s;width:44%}
+.side:hover .side-menu > div:nth-child(6) .t,.side:focus-within .side-menu > div:nth-child(6) .t{transition-delay:0.675s,0.675s}
+.side:hover .side-menu > div:nth-child(7) .item::after,.side:focus-within .side-menu > div:nth-child(7) .item::after{animation-delay:0.370s;width:54%}
+.side:hover .side-menu > div:nth-child(7) .t,.side:focus-within .side-menu > div:nth-child(7) .t{transition-delay:0.710s,0.710s}
+.side:hover .side-menu > div:nth-child(8) .item::after,.side:focus-within .side-menu > div:nth-child(8) .item::after{animation-delay:0.405s;width:52%}
+.side:hover .side-menu > div:nth-child(8) .t,.side:focus-within .side-menu > div:nth-child(8) .t{transition-delay:0.745s,0.745s}
+.side:hover .side-menu > div:nth-child(9) .item::after,.side:focus-within .side-menu > div:nth-child(9) .item::after{animation-delay:0.440s;width:40%}
+.side:hover .side-menu > div:nth-child(9) .t,.side:focus-within .side-menu > div:nth-child(9) .t{transition-delay:0.780s,0.780s}
+.side:hover .side-menu > div:nth-child(10) .item::after,.side:focus-within .side-menu > div:nth-child(10) .item::after{animation-delay:0.475s;width:58%}
+.side:hover .side-menu > div:nth-child(10) .t,.side:focus-within .side-menu > div:nth-child(10) .t{transition-delay:0.815s,0.815s}
+.side:hover .side-menu > div:nth-child(11) .item::after,.side:focus-within .side-menu > div:nth-child(11) .item::after{animation-delay:0.510s;width:46%}
+.side:hover .side-menu > div:nth-child(11) .t,.side:focus-within .side-menu > div:nth-child(11) .t{transition-delay:0.850s,0.850s}
+.side:hover .side-menu > div:nth-child(12) .item::after,.side:focus-within .side-menu > div:nth-child(12) .item::after{animation-delay:0.545s;width:62%}
+.side:hover .side-menu > div:nth-child(12) .t,.side:focus-within .side-menu > div:nth-child(12) .t{transition-delay:0.885s,0.885s}
+.side:hover .side-menu > div:nth-child(13) .item::after,.side:focus-within .side-menu > div:nth-child(13) .item::after{animation-delay:0.580s;width:44%}
+.side:hover .side-menu > div:nth-child(13) .t,.side:focus-within .side-menu > div:nth-child(13) .t{transition-delay:0.920s,0.920s}
+.side:hover .side-menu > div:nth-child(14) .item::after,.side:focus-within .side-menu > div:nth-child(14) .item::after{animation-delay:0.615s;width:54%}
+.side:hover .side-menu > div:nth-child(14) .t,.side:focus-within .side-menu > div:nth-child(14) .t{transition-delay:0.955s,0.955s}
+.side:hover .side-menu > div:nth-child(15) .item::after,.side:focus-within .side-menu > div:nth-child(15) .item::after{animation-delay:0.650s;width:52%}
+.side:hover .side-menu > div:nth-child(15) .t,.side:focus-within .side-menu > div:nth-child(15) .t{transition-delay:0.990s,0.990s}
+.side-menu{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;margin:0 -16px 0 0;padding:20px 16px 20px 0;scrollbar-width:none}
+.side-menu::-webkit-scrollbar{display:none}
+.side .sub{display:none}
+.side:hover .sub,.side:focus-within .sub{display:flex}
+.item{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:#C7D3DA;font:500 14px 'Open Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;text-align:left}
+.item svg{flex:0 0 24px}
+.item:hover{color:#FFFFFF;background:rgba(255,255,255,.08)}
+.item.on{color:#001F38;font-weight:700;border-radius:999px;background:#E9F1F5;border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #FFFFFF,0 10px 24px rgba(0,0,0,.22);transition:border-radius .18s ease,background .18s ease,margin .18s ease}
+.item.on:hover{background:#FFFFFF;color:#001F38}
+.side:not(:hover):not(:focus-within) .side-menu .item.on{width:auto;margin-right:-16px;border-radius:24px 0 0 24px;background:#E9F1F5;border-color:#E9F1F5;color:#001F38;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before,.side:not(:hover):not(:focus-within) .side-menu .item.on::after{content:"";position:absolute;right:-1px;width:20px;height:20px;background:transparent;pointer-events:none}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before{top:-21px;border-bottom-right-radius:20px;box-shadow:6px 6px 0 6px #E9F1F5}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::after{bottom:-21px;border-top-right-radius:20px;box-shadow:6px -6px 0 6px #E9F1F5}
+.ndot{position:absolute;left:31px;top:11px;width:9px;height:9px;border-radius:50%;background:#E88B00;border:2px solid #001F38}
+.side:hover .ndot,.side:focus-within .ndot{display:none}
+.sub{list-style:none;margin:2px 0 4px 25px;padding:0 0 0 14px;border-left:1px solid rgba(255,255,255,.14);flex-direction:column;gap:2px}
+.sub a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:0 12px;border-radius:10px;color:#B9C3CA;text-decoration:none;font-size:14px;white-space:nowrap}
+.sub a::before{content:"";position:absolute;left:-14px;top:50%;width:10px;height:1px;background:rgba(255,255,255,.14)}
+.sub a:hover{color:#FFFFFF;background:rgba(255,255,255,.07)}
+.sub a.on{background:rgba(121,177,196,.22);color:#FFFFFF;font-weight:600}
+.badge{min-width:24px;height:24px;padding:0 7px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:700 12px 'Open Sans',sans-serif;background:#E88B00;color:#001F38}
+.m-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:85;height:50px;background:#001F38;box-shadow:0 -6px 18px rgba(0,31,56,.2);pointer-events:none}
+.m-bar::before{content:"";position:absolute;left:50%;top:-15px;width:68px;height:68px;margin-left:-34px;border-radius:50%;background:#001F38;box-shadow:0 -6px 16px rgba(0,31,56,.18)}
+.m-bar::after{content:"";position:absolute;left:50%;top:-4px;width:112px;height:22px;margin-left:-56px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:#001F38}
+.m-fab{display:none;position:fixed;left:50%;bottom:15px;transform:translateX(-50%);z-index:90;width:44px;height:44px;border-radius:50%;border:0;align-items:center;justify-content:center;background:#E9F1F5;color:#001F38;box-shadow:0 0 0 4px rgba(233,241,245,.18),0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 #FFFFFF;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.m-fab:hover{background:#FFFFFF;box-shadow:0 0 0 5px rgba(233,241,245,.24),0 6px 16px rgba(0,0,0,.36),inset 0 1px 0 #FFFFFF}
+.m-fab[aria-expanded="true"]{background:#E88B00;color:#001F38}
+.m-scrim{display:none;position:fixed;inset:0;z-index:70;width:100%;border:0;padding:0;background:rgba(0,31,56,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.side,.side:hover,.side:focus-within,.side .t,.side:hover .t,.side:focus-within .t{transition:none!important}.side-menu .item::after{animation:none!important;opacity:0!important}}
+@media (max-width:760px){
+.site-head{padding:8px 14px!important;gap:8px!important}
+.site-head img{height:50px!important}
+.h-hide-sm{display:none!important}
+.site-head .h-btn{min-height:42px;padding:0 14px;font-size:14px}
+.shell{height:auto}
+.stage{display:block;overflow:hidden;min-height:calc(100vh - 66px)}
+.content{overflow:visible;padding:18px 16px 92px!important;gap:16px!important}
+.page-h1{font-size:28px!important}
+.col{min-width:100%}
+.side-wrap{position:fixed;top:0;left:0;bottom:0;width:0;flex:none;z-index:80}
+.side,.side:hover,.side:focus-within{position:fixed;top:0;left:0;bottom:0;width:min(86vw,320px);padding:24px 16px 80px;transform:translateX(-105%);visibility:hidden;box-shadow:none;transition:transform .38s cubic-bezier(.4,0,.2,1),visibility 0s linear .38s}
+.side-wrap.open .side{transform:none;visibility:visible;box-shadow:24px 0 60px rgba(0,31,56,.35);transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.side .t,.side:hover .t,.side:focus-within .t{opacity:1;transform:none;transition:none}
+.side .side-menu .item::after{display:none!important}
+.ndot,.side:hover .ndot,.side:focus-within .ndot{display:none}
+.m-bar{display:block}
+.m-fab{display:flex}
+.m-scrim{display:block}
+.side:not(:hover):not(:focus-within) .side-menu .item.on{width:100%;margin-right:0;border-radius:999px;background:#E9F1F5;border-color:rgba(255,255,255,.85);color:#001F38;box-shadow:inset 0 1px 0 #FFFFFF,0 10px 24px rgba(0,0,0,.22)}
+.side:not(:hover):not(:focus-within) .side-menu .item.on::before,.side:not(:hover):not(:focus-within) .side-menu .item.on::after{display:none}
+}
+
+/* content */
+.seg{display:inline-grid;grid-auto-flow:column;padding:4px;border-radius:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8)}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:#4F5A63;font:600 14px 'Open Sans',sans-serif;cursor:pointer}
+.seg button.on{background:#FFFFFF;color:#001F38;box-shadow:0 2px 6px rgba(0,31,56,.12)}
+.ctl{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(0,31,56,.14);background:rgba(255,255,255,.75);color:#001F38;font:14px 'Open Sans',sans-serif}
+.ctl::placeholder{color:#6B757D}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#4F5A63}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid rgba(0,31,56,.16);background:rgba(255,255,255,.7);color:#001F38;font:600 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none}
+.tool:hover{border-color:#001F38;color:#001F38}
+.tool.cta{background:#E88B00;border-color:#E88B00;color:#001F38;box-shadow:0 6px 18px rgba(232,139,0,.3)}
+.tool.cta:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:#4F5A63;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn:hover{color:#001F38;background:rgba(255,255,255,.7)}
+.board{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.col{flex:1 1 0;min-width:250px;display:flex;flex-direction:column;gap:12px}
+.col-head{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 8px 0 16px;border-radius:16px}
+.card{border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(0,31,56,.07)}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;border-radius:10px;font:600 12px 'Open Sans',sans-serif}
+.s-orange{background:rgba(232,139,0,.16);color:#7E4800}
+.s-blue{background:rgba(121,177,196,.3);color:#0D3D54}
+.s-brown{background:rgba(165,42,42,.12);color:#A52A2A}
+.s-white{background:rgba(0,31,56,.07);color:#001F38}
+.c-date{background:rgba(255,255,255,.75);color:#001F38;font-weight:500}
+.track{height:8px;border-radius:999px;background:rgba(0,31,56,.08);overflow:hidden}
+.track span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#0D3D54,#79B1C4)}
+.meta{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:13px}
+.meta dt{color:#4F5A63}.meta dd{margin:0;color:#001F38}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid rgba(0,31,56,.08)}
+.acts a{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid rgba(0,31,56,.08);color:#001F38;font:600 12.5px 'Open Sans',sans-serif;text-decoration:none}
+.acts a:hover{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+.acts a.main{background:#E88B00;border-color:#E88B00;color:#001F38}
+.acts a.main:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.reply{border-left:3px solid #79B1C4;padding:8px 12px;border-radius:0 10px 10px 0;background:rgba(121,177,196,.16);font-size:13px;line-height:1.55;color:#001F38}
+.empty{border:1px dashed rgba(0,31,56,.2);border-radius:18px;padding:20px;text-align:center;color:#4F5A63;font-size:14px;background:rgba(255,255,255,.3)}
+main.content:has(.pop){z-index:200!important}
+main.content:has(.pop) .btn-compose{visibility:hidden}
+.addr-t th{text-align:left;font-size:12px;font-weight:700;color:#4F5A63;padding:10px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap}
+.addr-t td{padding:12px 10px;border-bottom:1px solid rgba(0,31,56,.06)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pm-msg{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-left:3px solid #E88B00}
+.pm-av{flex:0 0 34px;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:#0D3D54;color:#FFFFFF;font-weight:700;font-size:14px}
+
+.addbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:14px;border:0;background:#001F38;color:#FFFFFF;font:600 15px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px rgba(0,31,56,.22)}
+.addbtn:hover{background:#0D3D54;color:#FFFFFF}
+.act-off{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(0,31,56,.03);border:1px dashed rgba(0,31,56,.16);color:#6B757D;font:600 12.5px 'Open Sans',sans-serif;cursor:not-allowed}
+.gtable{width:100%;border-collapse:collapse;font-size:14px}
+.gtable th{text-align:left;font-size:12px;font-weight:700;color:#4F5A63;padding:14px 18px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap}
+.gtable td{padding:16px 18px;border-bottom:1px solid rgba(0,31,56,.06);color:#001F38;vertical-align:top}
+.gtable tr:last-child td{border-bottom:0}
+.stat{flex:1 1 200px;padding:18px 22px;display:flex;flex-direction:column;gap:6px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="zp-root"></div>
+<script id="zp-template" type="text/x-zp-template">
+<div class="shell" style="display: flex; flex-direction: column; background: #001F38">
+<header class="site-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 10px 48px; background: #FFFFFF; color: #001F38">
+<a href="index.html" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
+<nav aria-label="Site" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<a href="my-quotes-board.html" class="h-btn h-dark h-hide-sm">QUOTE REQUESTS</a>
+<button class="h-icon" aria-label="Documents"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="2" y="2" width="30" height="30" rx="10" fill="#7E869E" fill-opacity="0.25" stroke="#222222" stroke-width="2"></rect><path d="M12 11h10M12 17h10M12 23h5" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<button class="h-icon" aria-label="Account"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="10" r="6.5" fill="#001F38" stroke="#222222" stroke-width="2"></circle><path d="M3 32c1.5-5.5 7-9 14-9s12.5 3.5 14 9" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<button class="h-btn h-globe h-hide-sm"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#222222" stroke-width="1.3"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2z"></path></svg>Global</button>
+<span style="display: inline-flex">
+<button class="h-btn h-out h-hide-sm"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="#001F38" stroke-width="2" stroke-linecap="round"><path d="M1 2h18M1 8h18M1 14h18"></path></svg>ALL CATEGORIES</button>
+<button class="h-btn h-dark" style="border-radius: 0 6px 6px 0; margin-left: -6px">MAIN MENU<svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M1 1h16M1 7h16M1 13h16"></path></svg></button>
+</span>
+</nav>
+</header>
+
+<div class="stage">
+<span class="blob" aria-hidden="true" style="width: 620px; height: 620px; right: 6%; top: -220px; background: #79B1C4; opacity: 0.55"></span>
+<span class="blob" aria-hidden="true" style="width: 460px; height: 460px; left: 28%; bottom: -200px; background: #E88B00; opacity: 0.22"></span>
+<span class="blob" aria-hidden="true" style="width: 520px; height: 520px; right: -160px; bottom: 10%; background: #0D3D54; opacity: 0.22"></span>
+<span class="blob" aria-hidden="true" style="width: 380px; height: 380px; left: 34%; top: 18%; background: #79B1C4; opacity: 0.3"></span>
+
+<div class="{{ sideCls }}">
+<nav class="side" aria-label="Customer portal">
+<div class="side-profile" style="display: flex; align-items: center; gap: 14px; padding: 0 2px 16px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.12); white-space: nowrap">
+<img src="assets/abdul-hakeem.jpg" alt="" style="flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.4); display: block">
+<span class="t" style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Abdul Hakeem</span><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #79B1C4">CUSTOMER PORTAL</span></span>
+</div>
+<div class="side-menu">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="8">
+<div>
+<sc-if value="{{ g.sep }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: 1px; margin: 10px 6px; background: rgba(255,255,255,.12)"></div></sc-if>
+<sc-if value="{{ g.single }}" hint-placeholder-val="{{ true }}">
+<a class="{{ g.cls }}" href="{{ g.href }}" aria-current="{{ g.current }}" aria-label="{{ g.aria }}" title="{{ g.label }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ g.d }}"></path></svg><sc-if value="{{ g.n }}" hint-placeholder-val="{{ false }}"><span class="ndot" aria-hidden="true"></span></sc-if><span class="t" style="flex: 1 1 auto">{{ g.label }}</span><sc-if value="{{ g.n }}" hint-placeholder-val="{{ false }}"><span class="badge t" aria-hidden="true">{{ g.n }}</span></sc-if></a>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div class="side-sep" style="flex: 0 0 auto; height: 1px; margin: 10px 6px; background: rgba(255,255,255,.12)"></div>
+<a class="item" href="#" title="Quote requests" style="border-color: rgba(232,139,0,.5); color: #FFFFFF"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E88B00" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><span class="t">Quote requests</span></a>
+<a class="item side-out" href="#" title="Sign out"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h8M10 12h11M17 8l4 4-4 4"></path></svg><span class="t">Sign out</span></a>
+</nav>
+</div>
+<sc-if value="{{ fabOpen }}" hint-placeholder-val="{{ false }}"><button class="m-scrim" aria-label="Close menu" onClick="{{ closeMenu }}"></button></sc-if>
+<div class="m-bar" aria-hidden="true"></div>
+<button class="m-fab" aria-label="{{ fabLabel }}" aria-expanded="{{ fabExp }}" onClick="{{ toggleMenu }}">
+<sc-if value="{{ fabClosed }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
+<sc-if value="{{ fabOpen }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+</button>
+
+<main class="content" style="position: relative; z-index: 1; flex: 999 1 560px; min-width: 0; padding: 26px 36px 36px; display: flex; flex-direction: column; gap: 18px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="#" class="muted" style="text-decoration: none">Customer portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Tech. support log</span></nav>
+<h1 class="page-h1" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; color: #001F38; letter-spacing: -0.01em">Tech. support log</h1>
+</div>
+<span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-if value="{{ hasViews }}" hint-placeholder-val="{{ true }}"><span class="seg" role="tablist" aria-label="View"><button role="tab" class="{{ vBoard }}" aria-selected="{{ vBoardSel }}" onClick="{{ toBoard }}">Board</button><button role="tab" class="{{ vTable }}" aria-selected="{{ vTableSel }}" onClick="{{ toTable }}">Table</button></span></sc-if>
+<a class="tool cta" href="#"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ ctaLabel }}</a>
+</span>
+</div>
+
+<div class="glass" style="border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<label class="lbl" style="flex: 3 1 320px">Search<input class="ctl" placeholder="{{ searchPh }}"></label>
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
+<label class="lbl" style="flex: 1 1 170px">{{ f.label }}<select class="ctl"><sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option>{{ o }}</option></sc-for></select></label>
+</sc-for>
+<button class="tool">Reset</button>
+<sc-if value="{{ countText }}" hint-placeholder-val="{{ false }}"><span style="align-self: center; padding: 0 4px; font-size: 13px; font-weight: 600; color: #4F5A63; white-space: nowrap">{{ countText }}</span></sc-if>
+</div>
+<sc-if value="{{ hasStats }}" hint-placeholder-val="{{ false }}">
+<div class="glass" style="border-radius: 18px; display: flex; flex-wrap: wrap">
+<sc-for list="{{ stats }}" as="st" hint-placeholder-count="2"><div class="stat"><span style="font-size: 13px; font-weight: 600; color: #4F5A63">{{ st.label }}</span><span style="font-size: 30px; font-weight: 700; line-height: 1.1">{{ st.value }}</span><span style="font-size: 13px; color: #4F5A63">{{ st.note }}</span></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+<div class="board">
+<sc-for list="{{ columns }}" as="c" hint-placeholder-count="4">
+<section class="col" aria-label="{{ c.name }}">
+<div class="col-head glass">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px">{{ c.name }}<span style="min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: rgba(0,31,56,.08); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{ c.count }}</span></h2>
+<button class="icon-btn" aria-label="{{ c.name }} options"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="18.5" r="1.6"></circle></svg></button>
+</div>
+<sc-if value="{{ c.isEmpty }}" hint-placeholder-val="{{ false }}"><div class="empty">{{ c.empty }}</div></sc-if>
+<sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="2">
+<sc-if value="{{ k.isIntro }}" hint-placeholder-val="{{ false }}">
+<article class="card" style="gap: 14px">
+<div aria-hidden="true" style="position: relative; height: 150px; border-radius: 14px; background: radial-gradient(circle at 50% 45%, rgba(121,177,196,.35), transparent 70%)">
+<div style="position: absolute; left: 50%; top: 12px; transform: translateX(-50%); width: 210px; height: 128px; border-radius: 12px; background: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 8px 24px rgba(0,31,56,.1); padding: 9px">
+<div style="display: flex; gap: 5px; margin-bottom: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #C5D3DB"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #C5D3DB"></span><span style="width: 6px; height: 6px; border-radius: 50%; background: #C5D3DB"></span></div>
+<div style="display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 7px; height: 94px">
+<div style="display: flex; flex-direction: column; gap: 7px"><span style="flex: 1; border-radius: 7px; background: #E3EDF2"></span><span style="flex: 1; border-radius: 7px; background: #E3EDF2"></span></div>
+<div style="border-radius: 7px; background: #E3EDF2; padding: 8px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px"><span style="width: 60%; height: 4px; border-radius: 2px; background: #79B1C4"></span><span style="width: 85%; height: 4px; border-radius: 2px; background: #B7CCD6"></span></div>
+<div style="display: flex; flex-direction: column; gap: 7px"><span style="flex: 1.4; border-radius: 7px; background: #E3EDF2"></span><span style="height: 22px; border-radius: 6px; background: #E88B00; display: flex; align-items: center; justify-content: center; color: #001F38; font-weight: 700">+</span></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #001F38">{{ k.title }}</h3>
+<p class="muted" style="margin: 0; font-size: 14px; line-height: 1.6">{{ k.desc }}</p>
+</div>
+<a href="#" class="addbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ k.cta }}</a>
+</article>
+</sc-if>
+<sc-if value="{{ k.isCard }}" hint-placeholder-val="{{ true }}">
+<article class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+<span class="{{ k.chipCls }}">{{ k.chip }}</span>
+<sc-if value="{{ k.hasExtra }}" hint-placeholder-val="{{ false }}"><span class="{{ k.extraCls }}">{{ k.extra }}</span></sc-if>
+<span class="chip c-date"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{ k.date }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: #7E4800">{{ k.ref }}</span>
+<h3 style="margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; color: #001F38">{{ k.title }}</h3>
+</div>
+<dl class="meta">
+<sc-for list="{{ k.meta }}" as="m" hint-placeholder-count="2"><dt>{{ m.k }}</dt><dd>{{ m.v }}</dd></sc-for>
+</dl>
+<sc-if value="{{ k.hasReply }}" hint-placeholder-val="{{ false }}"><div class="reply"><span style="display: block; font-size: 12px; font-weight: 700; color: #0D3D54; margin-bottom: 2px">Admin reply</span>{{ k.reply }}</div></sc-if>
+<sc-if value="{{ k.hasBar }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px"><span class="track" style="flex: 1 1 auto" role="img" aria-label="{{ k.barText }}"><span style="width: {{ k.pct }}"></span></span><span style="font-size: 12.5px; font-weight: 600; white-space: nowrap">{{ k.barText }}</span></div>
+</sc-if>
+<div class="acts"><sc-for list="{{ k.actions }}" as="a" hint-placeholder-count="2"><sc-if value="{{ a.on }}" hint-placeholder-val="{{ true }}"><a href="#" class="{{ a.cls }}">{{ a.t }}</a></sc-if><sc-if value="{{ a.off }}" hint-placeholder-val="{{ false }}"><span class="act-off" aria-disabled="true" title="Not available for this quote">{{ a.t }}</span></sc-if></sc-for></div>
+</article>
+</sc-if>
+</sc-for>
+</section>
+</sc-for>
+</div>
+
+</sc-if>
+<sc-if value="{{ isTable }}" hint-placeholder-val="{{ false }}">
+<div class="glass" style="border-radius: 18px; overflow-x: auto">
+<zt-table class="gtable">
+<zt-thead><zt-tr><sc-for list="{{ head }}" as="h" hint-placeholder-count="6"><zt-th scope="col">{{ h }}</zt-th></sc-for></zt-tr></zt-thead>
+<zt-tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="2"><zt-tr><sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="6"><zt-td>{{ cl }}</zt-td></sc-for></zt-tr></sc-for>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><zt-tr><zt-td colSpan="{{ colSpan }}" style="text-align: center; padding: 44px 18px; color: #4F5A63; font-size: 15px">{{ emptyText }}</zt-td></zt-tr></sc-if>
+</zt-tbody>
+</zt-table>
+</div>
+</sc-if>
+<sc-if value="{{ hasRma }}" hint-placeholder-val="{{ false }}">
+<section class="glass" aria-labelledby="rma" style="border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px"><h2 id="rma" style="margin: 0; font-size: 18px; font-weight: 700">Create Rma</h2><span class="muted" style="font-size: 13px">{{ rmaNote }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label class="lbl" style="flex: 2 1 260px">Select Product to Create Rma :<select class="ctl"><option>Select Product</option><option>#000000391 · Aluminium Hand Former for Glove Dipping Line</option><option>#000000402 · Videojet 2120 Large Charater Marking LCM 807</option></select></label>
+<label class="lbl" style="flex: 1 1 200px">Product Name :<input class="ctl" disabled></label>
+<label class="lbl" style="flex: 1 1 200px">Product/Part Model :<input class="ctl" disabled></label>
+<label class="lbl" style="flex: 2 1 260px">Reason For Return :<select class="ctl"><sc-for list="{{ rmaReasons }}" as="o" hint-placeholder-count="5"><option>{{ o }}</option></sc-for></select></label>
+</div>
+<label class="lbl">Defect Details :<textarea class="ctl" rows="2" style="padding: 10px 14px; min-height: 70px"></textarea></label>
+<div style="display: flex; gap: 10px"><button class="tool" disabled style="opacity: .55; cursor: not-allowed">Submit</button><button class="tool">Back</button></div>
+</section>
+</sc-if>
+</main>
+</div>
+</div>
+</script>
+<script id="zp-logic" type="text/x-zp-logic">
+const PAGE = {"key": "support", "cta": "Messaging", "search": "Search by order number, model number or product name...", "filters": [{"label": "Year", "options": ["Select Year"]}], "head": ["Order Number", "Details", "Model Number", "Product Name", "Date", "Admin Reply", "Status"], "emptyText": "There is no request", "records": [{"cells": ["#000000402", "Printhead shows a nozzle error after 2 hours of printing", "LCM 807", "Videojet 2120 Large Character Marking Printing System", "25/11/2026", "Please send a photo of the error screen and the printer log.", "Open"]}, {"cells": ["#000000391", "Need the dipping temperature range for the formers", "AHF-55", "Aluminium Hand Former for Glove Dipping Line", "02/10/2026", "Recommended range is 60–80 °C. Datasheet attached.", "Closed"]}, {"cells": ["#000000409", "Request wiring diagram before installation", "PSM-24V", "Power Supply Module", "24/10/2026", "—", "Pending"]}]};
+const ICON = {
+  dash: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6',
+  msg: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
+  quotes: 'M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4',
+  orders: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
+  truck: 'M2 7h11v9H2zM13 10h4l4 4v2h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  fin: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
+  molds: 'M4 4h16v16H4zM9 9h6v6H9z',
+  parts: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',
+  meet: 'M3 6h13v12H3zM16 10l5-3v10l-5-3',
+  cal: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+  support: 'M4 14v-2a8 8 0 0 1 16 0v2M3 14h4v6H3zM17 14h4v6h-4z',
+  hist: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 7v5l3 2'
+};
+const NAV = [
+  { label: 'Dashboard', key: 'dash', href: 'dashboard.html', d: ICON.dash },
+  { label: 'My Profile', key: 'profile', href: 'my-profile.html', d: ICON.profile },
+  { label: 'Messaging', key: 'msg', href: '#', d: ICON.msg, n: 4 },
+  { label: 'My Quotes', key: 'quotes', href: 'my-quotes-board.html', d: ICON.quotes },
+  { label: 'My Orders', key: 'orders', href: 'my-orders.html', d: ICON.orders },
+  { label: 'Tracking', key: 'tracking', href: '#', d: ICON.truck },
+  { label: 'Financials', key: 'fin', href: '#', d: ICON.fin },
+  { label: 'Molds Request', key: 'molds', href: '#', d: ICON.molds },
+  { label: 'Parts Request', key: 'parts', href: '#', d: ICON.parts },
+  { label: 'ZP Meetings', key: 'meet', href: '#', d: ICON.meet },
+  { label: 'Events Calendar', key: 'events', href: 'events-calendar.html', d: ICON.cal },
+  { label: 'Tech. Support Log', key: 'support', href: 'tech-support-log.html', d: ICON.support, sep: true },
+  { label: 'Viewing History', key: 'hist', href: '#', d: ICON.hist }
+];
+const TONE = { orange: 'chip s-orange', blue: 'chip s-blue', brown: 'chip s-brown', white: 'chip s-white' };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { closed: {}, view: PAGE.view || 'board' }; }
+  renderVals() {
+    const s = this.state, cur = PAGE.key;
+    const groups = NAV.map((g, gi) => {
+      if (!g.group) {
+        const on = g.key === cur;
+        return { single: true, multi: false, sep: !!g.sep, label: g.label, href: g.href, d: g.d, n: g.n || 0,
+          aria: g.n ? g.label + ', ' + g.n + ' unread' : g.label,
+          cls: 'item' + (on ? ' on' : ''), current: on ? 'page' : 'false' };
+      }
+      const open = !s.closed[gi];
+      const holds = g.items.some(t => t.key === cur);
+      return {
+        single: false, multi: true, label: g.group, d: g.d, open: open, openStr: open ? 'true' : 'false', rot: open ? 'none' : 'rotate(180deg)',
+        cls: 'item' + (holds ? ' on' : ''),
+        toggle: () => this.setState({ closed: Object.assign({}, s.closed, { [gi]: open }) }),
+        items: g.items.map(t => ({ label: t.label, href: t.href, cls: t.key === cur ? 'on' : '', current: t.key === cur ? 'page' : 'false' }))
+      };
+    });
+    const recs = PAGE.records || [];
+    const card = r => ({
+      isIntro: false, isCard: true, ref: r.ref, title: r.title, date: r.date, chip: r.chip, chipCls: TONE[r.tone],
+      hasExtra: !!r.extra, extra: r.extra || '', extraCls: TONE[r.extraTone || 'white'],
+      meta: (r.meta || []).map(m => ({ k: m[0], v: m[1] })),
+      hasReply: !!r.reply, reply: r.reply || '', hasBar: false, pct: '0%', barText: '',
+      actions: (r.actions || []).map(a => ({ t: a.t, on: !a.off, off: !!a.off, cls: a.main ? 'main' : '' }))
+    });
+    const columns = (PAGE.columns || []).map(c => {
+      const mine = recs.filter(r => r.group === c.name);
+      const cards = [];
+      if (c.intro) cards.push({ isIntro: true, isCard: false, title: c.intro.title, desc: c.intro.desc, cta: c.intro.cta });
+      mine.forEach(r => cards.push(card(r)));
+      return { name: c.name, count: mine.length, isEmpty: !c.intro && mine.length === 0, empty: c.empty || '', cards: cards };
+    });
+    const isTable = s.view === 'table';
+    return {
+      groups: groups,
+      ctaLabel: PAGE.cta, searchPh: PAGE.search, filters: PAGE.filters, countText: PAGE.count || '',
+      hasViews: !!PAGE.columns,
+      vBoard: !isTable ? 'on' : '', vTable: isTable ? 'on' : '',
+      vBoardSel: !isTable ? 'true' : 'false', vTableSel: isTable ? 'true' : 'false',
+      toBoard: () => this.setState({ view: 'board' }), toTable: () => this.setState({ view: 'table' }),
+      isBoard: !isTable && !!PAGE.columns, isTable: isTable || !PAGE.columns,
+      columns: columns,
+      head: PAGE.head || [],
+      rows: recs.map(r => ({ cells: r.cells })),
+      noRows: recs.length === 0, emptyText: PAGE.emptyText || '', colSpan: (PAGE.head || []).length,
+      hasStats: !!PAGE.stats, stats: PAGE.stats || [],
+      hasRma: !!PAGE.rma, rmaReasons: PAGE.rma ? PAGE.rma.reasons : [], rmaNote: PAGE.rma ? PAGE.rma.note : ''
+    };
+  }
+}
+const __rv = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const self = this, open = !!(this.state && this.state.menuOpen);
+  return Object.assign(__rv.call(this), {
+    sideCls: 'side-wrap' + (open ? ' open' : ''),
+    fabOpen: open, fabClosed: !open, fabExp: open ? 'true' : 'false', fabLabel: open ? 'Close menu' : 'Open menu',
+    toggleMenu: () => self.setState({ menuOpen: !open }),
+    closeMenu: () => self.setState({ menuOpen: false })
+  });
+};
+</script>
+<script src="assets/zp-runtime.js"></script>
+</body>
+</html>
