@@ -166,6 +166,37 @@ main.content:has(.pop) .btn-compose{visibility:hidden}
 .plink:hover{background:rgba(255,255,255,.7);color:#001F38}
 @media (max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
+
+/* ---- shared form + button system (all pages) ---- */
+.ctl,.cf-c{box-sizing:border-box;width:100%;max-width:100%}
+select.ctl,select.cf-c,.side-select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230D3D54' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;padding-right:42px!important;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer}
+select.ctl{background-color:rgba(255,255,255,.75)}select.cf-c{background-color:#FFFFFF}
+.side-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+select.ctl:disabled{opacity:.6;cursor:not-allowed}
+input.ctl,textarea.ctl{-webkit-appearance:none;appearance:none}
+.ctl:focus{outline:none;border-color:#0D3D54;box-shadow:0 0 0 3px rgba(121,177,196,.35)}
+.act-off{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(0,31,56,.03);border:1px dashed rgba(0,31,56,.16);color:#6B757D;font:600 12.5px 'Open Sans',sans-serif;cursor:not-allowed}
+@media (max-width:760px){
+ .ctl,.cf-c,.side-select,.ml-search input,.rt textarea{font-size:16px!important}
+ .ctl,.cf-c,select.ctl{min-height:46px}
+ main .lbl{flex:1 1 100%!important;min-width:0!important;max-width:100%}
+ :is(div,form,section):has(> .lbl) > :is(.tool,button.tool,a.tool){flex:1 1 0;min-width:0;justify-content:center;min-height:46px}
+ :is(div,form,section):has(> .lbl) > .tool{order:99}
+ :is(div,form):has(> .tool + .tool) > .tool{flex:1 1 0;min-width:0;justify-content:center}
+ .tool{min-height:46px!important;border-radius:12px}
+ .seg{padding:4px}.seg button{min-height:40px;border-radius:9px}
+ .acts{gap:8px}
+ .acts a,.acts button,.acts .act-off,.acts .btn-s,a.btn-s,button.btn-s{min-height:40px;padding:0 14px;border-radius:10px;font-size:13px;justify-content:center}
+ .cal-btn{width:44px;height:44px;border-radius:12px}.cal-btn[style*="width: auto"]{width:auto!important}
+ .icon-btn{width:40px;height:40px}
+ .ml-search{min-height:46px}
+ .pg{min-width:46px;height:46px}
+ .addr-t{min-width:0!important}.addr-t thead{display:none}.addr-t,.addr-t tbody,.addr-t tr,.addr-t td{display:block}
+ .addr-t tr{margin-bottom:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95)}
+ .addr-t td{display:flex;gap:12px;padding:5px 0;border:0}
+ .addr-t td::before{content:attr(data-label);flex:0 0 110px;font-size:12px;font-weight:700;color:#4F5A63}
+ .addr-t td[data-label=Actions]::before{content:''}
+}
 </style>
 </head>
 <body>
@@ -280,8 +311,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="overflow-x: auto"><zt-table class="addr-t" style="width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px">
 <zt-thead><zt-tr><zt-th scope="col">First Name</zt-th><zt-th scope="col">Last Name</zt-th><zt-th scope="col">Street Address</zt-th><zt-th scope="col">City</zt-th><zt-th scope="col">Country</zt-th><zt-th scope="col">Zip</zt-th><zt-th scope="col">Phone</zt-th><zt-th scope="col"><span class="sr">Actions</span></zt-th></zt-tr></zt-thead>
 <zt-tbody>
-<zt-tr><zt-td>Abdul</zt-td><zt-td>Hakeem</zt-td><zt-td>Zillion Parts Warehouse, Rue du Lac Biwa</zt-td><zt-td>Tunis</zt-td><zt-td>Tunisia</zt-td><zt-td>1053</zt-td><zt-td>+216 71 000 000</zt-td><zt-td style="white-space: nowrap"><a href="#" style="font-weight: 700">Edit</a> · <a href="#" style="font-weight: 700; color: #A52A2A">Delete</a></zt-td></zt-tr>
-<zt-tr><zt-td>Abdul</zt-td><zt-td>Hakeem</zt-td><zt-td>Via Roma 24, Zona Industriale</zt-td><zt-td>Genoa</zt-td><zt-td>Italy</zt-td><zt-td>16121</zt-td><zt-td>+39 010 000 0000</zt-td><zt-td style="white-space: nowrap"><a href="#" style="font-weight: 700">Edit</a> · <a href="#" style="font-weight: 700; color: #A52A2A">Delete</a></zt-td></zt-tr>
+<zt-tr><zt-td data-label="First Name">Abdul</zt-td><zt-td data-label="Last Name">Hakeem</zt-td><zt-td data-label="Street Address">Zillion Parts Warehouse, Rue du Lac Biwa</zt-td><zt-td data-label="City">Tunis</zt-td><zt-td data-label="Country">Tunisia</zt-td><zt-td data-label="Zip">1053</zt-td><zt-td data-label="Phone">+216 71 000 000</zt-td><zt-td data-label="Actions" style="white-space: nowrap"><a href="#" style="font-weight: 700">Edit</a> · <a href="#" style="font-weight: 700; color: #A52A2A">Delete</a></zt-td></zt-tr>
+<zt-tr><zt-td data-label="First Name">Abdul</zt-td><zt-td data-label="Last Name">Hakeem</zt-td><zt-td data-label="Street Address">Via Roma 24, Zona Industriale</zt-td><zt-td data-label="City">Genoa</zt-td><zt-td data-label="Country">Italy</zt-td><zt-td data-label="Zip">16121</zt-td><zt-td data-label="Phone">+39 010 000 0000</zt-td><zt-td data-label="Actions" style="white-space: nowrap"><a href="#" style="font-weight: 700">Edit</a> · <a href="#" style="font-weight: 700; color: #A52A2A">Delete</a></zt-td></zt-tr>
 </zt-tbody></zt-table></div>
 </section>
 
