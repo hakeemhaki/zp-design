@@ -318,6 +318,11 @@ input.ctl,textarea.ctl{-webkit-appearance:none;appearance:none}
  .item svg{width:24px;height:24px;flex:0 0 24px}
  .side-portal{min-height:64px}
 }
+
+/* ---- breadcrumbs: never split an item ---- */
+nav[aria-label="Breadcrumb"]{flex-wrap:wrap;row-gap:4px}
+nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
+@media (max-width:760px){nav[aria-label="Breadcrumb"]{font-size:13px!important;gap:6px!important}.bc-mid{display:none!important}}
 </style>
 </head>
 <body>
