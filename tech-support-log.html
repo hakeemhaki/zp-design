@@ -265,7 +265,7 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 <script id="zp-template" type="text/x-zp-template">
 <div class="shell" style="display: flex; flex-direction: column; background: #001F38">
 <header class="site-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 10px 48px; background: #FFFFFF; color: #001F38">
-<a href="index.html" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
+<a href="index.html#customer" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
 <nav aria-label="Site" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
 <a href="my-quotes-board.html" class="h-btn h-dark h-hide-sm">QUOTE REQUESTS</a>
 <button class="h-icon" aria-label="Documents"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="2" y="2" width="30" height="30" rx="10" fill="#7E869E" fill-opacity="0.25" stroke="#222222" stroke-width="2"></rect><path d="M12 11h10M12 17h10M12 23h5" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
@@ -316,12 +316,12 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="#" class="muted" style="text-decoration: none">Customer portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Tech. support log</span></nav>
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="dashboard.html" class="muted" style="text-decoration: none">Customer portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Tech. support log</span></nav>
 <h1 class="page-h1" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; color: #001F38; letter-spacing: -0.01em">Tech. support log</h1>
 </div>
 <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <sc-if value="{{ hasViews }}" hint-placeholder-val="{{ true }}"><span class="seg" role="tablist" aria-label="View"><button role="tab" class="{{ vBoard }}" aria-selected="{{ vBoardSel }}" onClick="{{ toBoard }}">Board</button><button role="tab" class="{{ vTable }}" aria-selected="{{ vTableSel }}" onClick="{{ toTable }}">Table</button></span></sc-if>
-<a class="tool cta" href="#"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ ctaLabel }}</a>
+<a class="tool cta" href="messaging.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ ctaLabel }}</a>
 </span>
 </div>
 
@@ -443,17 +443,17 @@ const ICON = {
 const NAV = [
   { label: 'Dashboard', key: 'dash', href: 'dashboard.html', d: ICON.dash },
   { label: 'My Profile', key: 'profile', href: 'my-profile.html', d: ICON.profile },
-  { label: 'Messaging', key: 'msg', href: '#', d: ICON.msg, n: 4 },
-  { label: 'My Quotes', key: 'quotes', href: 'my-quotes-board.html', d: ICON.quotes },
-  { label: 'My Orders', key: 'orders', href: 'my-orders.html', d: ICON.orders },
-  { label: 'Tracking', key: 'tracking', href: '#', d: ICON.truck },
-  { label: 'Financials', key: 'fin', href: '#', d: ICON.fin },
-  { label: 'Molds Request', key: 'molds', href: '#', d: ICON.molds },
-  { label: 'Parts Request', key: 'parts', href: '#', d: ICON.parts },
-  { label: 'ZP Meetings', key: 'meet', href: '#', d: ICON.meet },
   { label: 'Events Calendar', key: 'events', href: 'events-calendar.html', d: ICON.cal },
-  { label: 'Tech. Support Log', key: 'support', href: 'tech-support-log.html', d: ICON.support, sep: true },
-  { label: 'Viewing History', key: 'hist', href: '#', d: ICON.hist }
+  { label: 'Financials', key: 'fin', href: 'financials.html', d: ICON.fin },
+  { label: 'Messaging', key: 'msg', href: 'messaging.html', d: ICON.msg, n: 4 },
+  { label: 'Molds Request', key: 'molds', href: 'molds-request.html', d: ICON.molds },
+  { label: 'My Orders', key: 'orders', href: 'my-orders.html', d: ICON.orders },
+  { label: 'My Quotes', key: 'quotes', href: 'my-quote.html', d: ICON.quotes },
+  { label: 'Parts Request', key: 'parts', href: 'parts-request.html', d: ICON.parts },
+  { label: 'Tech. Support Log', key: 'support', href: 'tech-support-log.html', d: ICON.support },
+  { label: 'Tracking', key: 'tracking', href: 'tracking.html', d: ICON.truck },
+  { label: 'Viewing History', key: 'hist', href: 'viewing-history.html', d: ICON.hist },
+  { label: 'ZP Meetings', key: 'meet', href: 'zp-meetings.html', d: ICON.meet }
 ];
 const TONE = { orange: 'chip s-orange', blue: 'chip s-blue', brown: 'chip s-brown', white: 'chip s-white' };
 class Component extends DCLogic {

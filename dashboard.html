@@ -167,6 +167,188 @@ main.content:has(.pop) .btn-compose{visibility:hidden}
 .day{height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:13px;color:#001F38}
 .day.out{color:#8A939A}
 .day.today{background:#0D3D54;color:#FFFFFF;font-weight:700}
+.side-head{flex:0 0 auto;margin:12px 6px 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700;letter-spacing:.07em;color:#79B1C4;white-space:nowrap;min-height:26px}
+.side-portal{flex:0 0 auto;cursor:default;min-height:64px;margin-bottom:6px;padding-right:6px}
+.side-portal:hover{background:transparent}
+.sp-label{display:flex;flex-direction:column;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:#79B1C4}
+.side-select{min-height:38px;width:196px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#0D3D54;color:#FFFFFF;font:600 14px 'Open Sans',sans-serif}
+.qt{width:100%;border-collapse:collapse;font-size:13.5px}
+.qt th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F5A63;padding:14px 14px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap;background:rgba(255,255,255,.35)}
+.qt td{padding:14px;color:#001F38;vertical-align:middle}
+.qt .rec{border-bottom:6px solid transparent}
+.qt .rec tr:first-child td{background:rgba(255,255,255,.5)}
+.qt .rec:hover tr td{background:rgba(255,255,255,.8)}
+.qt .prod td{padding:10px 14px 14px;background:rgba(255,255,255,.3);font-size:13.5px;border-bottom:1px solid rgba(0,31,56,.08)}
+.qt .rec tr:first-child td:first-child{border-radius:12px 0 0 0}
+.s-navy{background:#0D3D54;color:#FFFFFF}
+.file{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.85);border:1px solid rgba(165,42,42,.25);color:#A52A2A;font-size:12.5px;font-weight:600;text-decoration:none}
+.file:hover{border-color:#A52A2A;color:#A52A2A}
+.btn-s{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:9px;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn-navy{background:#0D3D54;color:#FFFFFF}.btn-navy:hover{background:#001F38;color:#FFFFFF}
+.btn-sky{background:#79B1C4;color:#001F38}.btn-sky:hover{background:#0D3D54;color:#FFFFFF}
+.btn-line{background:rgba(255,255,255,.8);border:1px solid rgba(13,61,84,.35);color:#0D3D54}.btn-line:hover{background:#0D3D54;color:#FFFFFF}
+.pg{min-width:44px;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#001F38;font:700 14px 'Open Sans',sans-serif;cursor:pointer}
+.pg:hover{border-color:#0D3D54}
+.pg.on{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+button.btn-s{border:0;cursor:pointer;font-family:'Open Sans',sans-serif}
+.btn-s.btn-line{border:1px solid rgba(13,61,84,.35)}
+.btn-brown{background:rgba(255,255,255,.85);border:1px solid rgba(165,42,42,.45);color:#A52A2A}.btn-brown:hover{background:#A52A2A;color:#FFFFFF}
+.acts button{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.8);border:1px solid rgba(0,31,56,.08);color:#001F38;font:600 12.5px 'Open Sans',sans-serif;cursor:pointer}
+.acts button:hover{background:#0D3D54;border-color:#0D3D54;color:#FFFFFF}
+.acts button.main{background:#E88B00;border-color:#E88B00;color:#001F38}
+.acts button.main:hover{background:#001F38;border-color:#001F38;color:#FFFFFF}
+.pop-scrim{position:fixed;inset:0;z-index:120;background:rgba(0,31,56,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:pop-fade .2s ease}
+.pop{position:fixed;z-index:121;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,calc(100vw - 48px));max-height:calc(100vh - 64px);display:flex;flex-direction:column;border-radius:22px;background:rgba(244,248,250,.92);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(0,31,56,.35);animation:pop-in .28s cubic-bezier(.22,1,.36,1)}
+@keyframes pop-fade{from{opacity:0}to{opacity:1}}
+@keyframes pop-in{from{opacity:0;transform:translate(-50%,-46%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.pop-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 16px;border-bottom:1px solid rgba(0,31,56,.08);background:#0D3D54;color:#FFFFFF;border-radius:22px 22px 0 0}
+.pop-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;color:#79B1C4}
+.pop-title{margin:0;font-size:20px;font-weight:700;line-height:1.25}
+.pop-x{flex:0 0 40px;width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pop-x:hover{background:#E88B00;color:#001F38}
+.pop-body{padding:18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.pop-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid rgba(0,31,56,.08)}
+.pop-sec{border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);padding:16px}
+.pop-sec h3{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.02em;color:#0D3D54}
+.pop-grid{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px 18px}
+.pop-grid dt{font-size:12px;font-weight:600;color:#4F5A63}
+.pop-grid dd{margin:2px 0 0;font-size:14px;font-weight:600;color:#001F38;overflow-wrap:anywhere}
+.pop-grid .wide{grid-column:1 / -1}
+.pop-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.pop-table th{text-align:left;font-size:12px;font-weight:700;color:#4F5A63;padding:10px;border-bottom:1px solid rgba(0,31,56,.1);white-space:nowrap}
+.pop-table td{padding:12px 10px;border-bottom:1px solid rgba(0,31,56,.06)}
+.pop-table .num{text-align:right;white-space:nowrap}
+.pop-ok{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#0D3D54;color:#FFFFFF;font-weight:700}
+.pop-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pop-tl li{position:relative;padding:14px 16px 14px 20px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-left:4px solid #79B1C4}
+.fd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.fd{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95)}
+.fd.wide{grid-column:1 / -1}
+.fd > span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fd-ic{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:rgba(121,177,196,.25);color:#0D3D54;display:inline-flex;align-items:center;justify-content:center}
+.fd-k{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#4F5A63;text-transform:uppercase}
+.fd-v{font-size:14.5px;font-weight:700;color:#001F38;overflow-wrap:anywhere}
+.fd-sub{font-size:13px;color:#4F5A63;overflow-wrap:anywhere}
+@media (max-width:760px){
+.pop{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:88vh;border-radius:22px 22px 0 0;animation:pop-up .32s cubic-bezier(.22,1,.36,1)}
+.pop-head{padding:16px}
+.pop-body{padding:14px}
+.pop-foot{padding:12px 14px 16px}
+.pop-title{font-size:17px}
+@keyframes pop-up{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.pop,.pop-scrim{animation:none}}
+.pop-cmp{width:min(760px,calc(100vw - 48px))}
+@media (max-width:760px){.pop.pop-cmp{width:100%}.pop-cmp .btn-send{flex:1 1 auto;justify-content:center}}
+.btn-compose{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#E88B00;color:#001F38;font:700 14px 'Open Sans',sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(232,139,0,.28)}
+.btn-compose:hover{background:#001F38;color:#FFFFFF}
+.btn-send{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:11px;border:0;background:#0D3D54;color:#FFFFFF;font:700 14px 'Open Sans',sans-serif;cursor:pointer}
+.btn-send:hover{background:#E88B00;color:#001F38}
+.mail{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;height:720px}
+.m-list,.m-read{border-radius:20px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ml-head{display:flex;align-items:center;gap:12px;padding:16px 16px 12px}
+.ml-ic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:#0D3D54;color:#FFFFFF}
+.ml-search{display:flex;align-items:center;gap:8px;margin:0 16px 12px;padding:0 12px;min-height:42px;border-radius:12px;background:rgba(255,255,255,.8);border:1px solid rgba(0,31,56,.1);color:#4F5A63}
+.ml-search input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:500 14px 'Open Sans',sans-serif;color:#001F38;outline:none}
+.ml-search:focus-within{border-color:#0D3D54;box-shadow:0 0 0 3px rgba(121,177,196,.35)}
+.ml-items{list-style:none;margin:0;padding:0 10px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.mi{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px;border-radius:14px;border:1px solid transparent;background:transparent;font-family:'Open Sans',sans-serif;color:#001F38;cursor:pointer}
+.mi:hover{background:rgba(255,255,255,.7)}
+.mi.on{background:#FFFFFF;border-color:rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(0,31,56,.1),inset 3px 0 0 #E88B00}
+.mi-av{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:rgba(121,177,196,.35);color:#0D3D54;font-weight:700;font-size:14px}
+.mi.unread .mi-av{background:#0D3D54;color:#FFFFFF}
+.mi-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.mi-top{display:flex;align-items:baseline;gap:8px}
+.mi-name{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-date{margin-left:auto;flex:0 0 auto;font-size:12px;color:#4F5A63}
+.mi-subj{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi.unread .mi-subj{font-weight:700}
+.mi-snip{font-size:12.5px;color:#4F5A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-tags{display:flex;align-items:center;gap:6px;margin-top:4px;min-height:22px}
+.mi-chip{min-height:22px;padding:0 8px;font-size:11px}
+.mi-clip{display:inline-flex;color:#A52A2A}
+.mi-new{margin-left:auto;padding:2px 8px;border-radius:999px;background:#E88B00;color:#001F38;font-size:11px;font-weight:700}
+.mr-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(0,31,56,.08)}
+.mr-back{display:none;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;border:0;background:transparent;color:#0D3D54;font:700 14px 'Open Sans',sans-serif;cursor:pointer}
+.mr-scroll{overflow-y:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px}
+.mr-subj{margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#001F38}
+.mr-meta{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95)}
+.mr-av{flex-basis:48px;width:48px;height:48px;background:#0D3D54;color:#FFFFFF;font-size:16px}
+.mr-dl{margin:0;flex:1 1 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px 18px}
+.mr-dl dt{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F5A63}
+.mr-dl dd{margin:2px 0 0;font-size:14px;font-weight:600;color:#001F38;overflow-wrap:anywhere}
+.mr-dl .wide{grid-column:1 / -1}
+.mr-body{font-size:15px;line-height:1.65;color:#001F38;max-width:72ch}
+.mr-body p{margin:0 0 12px}
+.mr-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#4F5A63}
+.mr-att{display:flex;flex-direction:column;gap:8px}
+.mr-thread{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mr-thread li{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);border-left:4px solid #79B1C4;font-size:14px;line-height:1.55}
+.mr-thread li.me{border-left-color:#E88B00;background:rgba(255,244,223,.7)}
+.mr-rhead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;font-size:13px}
+.mr-reply{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95)}
+.mr-quick{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-radius:14px;border:1px dashed rgba(13,61,84,.35);background:rgba(255,255,255,.55);color:#4F5A63;font:600 14px 'Open Sans',sans-serif;cursor:text;text-align:left}
+.mr-quick:hover{border-color:#0D3D54;color:#0D3D54}
+.rt{border-radius:12px;border:1px solid rgba(0,31,56,.14);background:#FFFFFF;overflow:hidden}
+.rt:focus-within{border-color:#0D3D54;box-shadow:0 0 0 3px rgba(121,177,196,.35)}
+.rt-bar{display:flex;gap:2px;padding:6px;border-bottom:1px solid rgba(0,31,56,.08);background:rgba(233,241,245,.6)}
+.rt-bar button{width:34px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#0D3D54;font:15px 'Open Sans',sans-serif;cursor:pointer}
+.rt-bar button:hover{background:#FFFFFF}
+.rt textarea{display:block;width:100%;border:0;padding:12px;resize:vertical;font:500 14.5px/1.55 'Open Sans',sans-serif;color:#001F38;outline:none;background:transparent}
+.att-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.att-pick{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(165,42,42,.3);background:rgba(255,255,255,.85);color:#A52A2A;font-size:13px;font-weight:700;cursor:pointer}
+.att-pick:hover{border-color:#A52A2A}
+.att-pick:focus-within{box-shadow:0 0 0 3px rgba(165,42,42,.2)}
+.cf-l{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#001F38}
+.cf-c{min-height:44px;padding:0 12px;border-radius:11px;border:1px solid rgba(0,31,56,.14);background:#FFFFFF;font:500 14.5px 'Open Sans',sans-serif;color:#001F38}
+.cf-c:focus{outline:none;border-color:#0D3D54;box-shadow:0 0 0 3px rgba(121,177,196,.35)}
+@media (max-width:1100px){.mail{grid-template-columns:minmax(260px,330px) minmax(0,1fr)}}
+@media (max-width:760px){
+.mail{display:block;height:auto}
+.mail .m-read{display:none}
+.mail.reading .m-list{display:none}
+.mail.reading .m-read{display:flex}
+.mr-back{display:inline-flex}
+.mr-bar .tool span{display:none}
+.mr-scroll{padding:16px}
+.mr-subj{font-size:20px}
+.mr-meta{flex-direction:column}
+.btn-compose{position:fixed;right:16px;bottom:70px;z-index:40;width:52px;height:52px;min-height:0;padding:0;justify-content:center;border-radius:16px}
+.btn-compose span{display:none}
+.page-h1{font-size:30px!important}
+}
+.pop.pop-sm{width:min(560px,calc(100vw - 48px))}
+.pop.pop-md{width:min(780px,calc(100vw - 48px))}
+.msg-row{display:flex;gap:16px;align-items:flex-start}
+.msg-ic{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;background:rgba(121,177,196,.3);color:#0D3D54}
+.msg-ic.warn{background:rgba(165,42,42,.12);color:#A52A2A}
+.pop-text{margin:0;font-size:15px;line-height:1.6;color:#001F38}
+.pop-sub{margin:0;font-size:13.5px;line-height:1.5;color:#4F5A63}
+.btn-send.danger{background:#A52A2A}.btn-send.danger:hover{background:#001F38;color:#FFFFFF}
+a.btn-send{text-decoration:none}
+.pop-foot .tool{text-decoration:none}
+.req{color:#A52A2A}
+.pop-chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#001F38}
+.pop-chk input{width:18px;height:18px;accent-color:#0D3D54}
+.ev-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.ev-meta span{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);font-size:14px;font-weight:600;color:#001F38}
+.ev-meta svg{flex:0 0 auto;color:#0D3D54}
+.ev-hero{height:150px;border-radius:16px;background:linear-gradient(135deg,#0D3D54,#79B1C4);display:flex;align-items:flex-end;padding:16px;color:#FFFFFF}
+.ev-hero.c-fair{background:linear-gradient(135deg,#7E4800,#E88B00)}.ev-hero.c-off{background:linear-gradient(135deg,#6B1F1F,#A52A2A)}.ev-hero.c-meet{background:linear-gradient(135deg,#001F38,#0D3D54)}
+button.ev{display:block;width:100%;border-top:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;font-family:'Open Sans',sans-serif}
+button.ev:hover{filter:brightness(.95);box-shadow:0 2px 8px rgba(0,31,56,.15)}
+button.ev-row{width:100%;text-align:left;cursor:pointer;font-family:'Open Sans',sans-serif;color:#001F38}
+button.ev-row:hover{background:#FFFFFF;box-shadow:0 8px 22px rgba(0,31,56,.1)}
+.acts button.brown{background:rgba(255,255,255,.85);border-color:rgba(165,42,42,.45);color:#A52A2A}
+.acts button.brown:hover{background:#A52A2A;color:#FFFFFF}
+button.btn-s.btn-navy{background:#0D3D54;color:#FFFFFF}button.btn-s.btn-navy:hover{background:#E88B00;color:#001F38}
+.pop-tw{overflow-x:auto;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95)}
+.pop-tw .pop-table td,.pop-tw .pop-table th{padding:12px 14px}
+.o-sum{display:flex;flex-direction:column;gap:6px;margin-left:auto;min-width:240px;font-size:14px}
+.o-sum span{display:flex;justify-content:space-between;gap:20px}
+.o-sum strong{font-variant-numeric:tabular-nums}
+.o-sum .grand{padding-top:8px;border-top:1px solid rgba(0,31,56,.12);font-size:16px}
+@media (max-width:760px){.pop.pop-sm,.pop.pop-md{width:100%}.pop-foot{flex-direction:column;align-items:stretch}.pop-foot .btn-send,.pop-foot .tool{width:100%;justify-content:center}.msg-row{gap:12px}.msg-ic{flex-basis:44px;width:44px;height:44px}.o-sum{min-width:0;width:100%}.ev-hero{height:110px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
 
 /* ---- shared form + button system (all pages) ---- */
@@ -267,7 +449,7 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 <script id="zp-template" type="text/x-zp-template">
 <div class="shell" style="display: flex; flex-direction: column; background: #001F38">
 <header class="site-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 10px 48px; background: #FFFFFF; color: #001F38">
-<a href="index.html" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
+<a href="index.html#customer" aria-label="All pages" style="display: inline-flex"><img src="assets/zillion-logo.png" alt="Zillion Parts" style="height: 84px; width: auto; display: block"></a>
 <nav aria-label="Site" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
 <a href="my-quotes-board.html" class="h-btn h-dark h-hide-sm">QUOTE REQUESTS</a>
 <button class="h-icon" aria-label="Documents"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="2" y="2" width="30" height="30" rx="10" fill="#7E869E" fill-opacity="0.25" stroke="#222222" stroke-width="2"></rect><path d="M12 11h10M12 17h10M12 23h5" stroke="#222222" stroke-width="2" stroke-linecap="round"></path></svg></button>
@@ -318,12 +500,12 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="#" class="muted" style="text-decoration: none">Customer portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Dashboard</span></nav>
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 14px"><a href="dashboard.html" class="muted" style="text-decoration: none">Customer portal</a><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4F5A63" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg><span aria-current="page" style="font-weight: 600">Dashboard</span></nav>
 <h1 class="page-h1" style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700; color: #001F38; letter-spacing: -0.01em">Dashboard</h1>
 </div>
 <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 
-<a class="tool cta" href="#"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ ctaLabel }}</a>
+<a class="tool cta" href="my-quote.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{ ctaLabel }}</a>
 </span>
 </div>
 
@@ -342,7 +524,7 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 <section class="glass" aria-labelledby="mh" style="border-radius: 18px; overflow: hidden">
 <div class="card-head" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid rgba(0,31,56,.08)">
 <h2 id="mh" style="margin: 0; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px">Messaging notifications<span class="chip s-orange">{{ unread }} unread</span></h2>
-<a class="tool" href="#" style="min-height: 38px; padding: 0 14px">Messaging Page</a>
+<a class="tool" href="messaging.html" style="min-height: 38px; padding: 0 14px">Messaging Page</a>
 </div>
 <ul style="list-style: none; margin: 0; padding: 8px">
 <sc-for list="{{ messages }}" as="m" hint-placeholder-count="5">
@@ -377,10 +559,10 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 </div>
 <span style="font-size: 12.5px; font-weight: 700; color: #7E4800">{{ k.ref }}</span>
 <h3 style="margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4">{{ k.title }}</h3>
-<div class="acts"><a href="#">View History</a></div>
+<div class="acts"><button type="button" onClick="{{ k.hist }}">View History</button></div>
 </article>
 </sc-for>
-<a href="#" class="addbtn" style="min-height: 46px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Quote requests</a>
+<a href="my-quote.html" class="addbtn" style="min-height: 46px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Quote requests</a>
 </section>
 
 <div style="display: flex; flex-direction: column; gap: 18px">
@@ -396,8 +578,8 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 </section>
 
 <section class="glass" aria-labelledby="th" style="border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 id="th" style="margin: 0; font-size: 17px; font-weight: 700">Tracking notifications</h2><a class="tool" href="#" style="min-height: 38px; padding: 0 14px">Tracking Page</a></div>
-<p style="margin: 0; font-size: 14px">You have 0 Shipment(s) on the way!</p>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 id="th" style="margin: 0; font-size: 17px; font-weight: 700">Tracking notifications</h2><a class="tool" href="tracking.html" style="min-height: 38px; padding: 0 14px">Tracking Page</a></div>
+<p style="margin: 0; font-size: 14px">You have 1 Shipment(s) on the way!</p>
 <ol aria-label="Shipment steps" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative">
 <span aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 8px; height: 2px; background: rgba(0,31,56,.1)"></span>
 <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><li style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 2px solid rgba(0,31,56,.25)"></span><span style="font-size: 11.5px; line-height: 1.3; color: #4F5A63">{{ s }}</span></li></sc-for>
@@ -406,12 +588,32 @@ nav[aria-label="Breadcrumb"] > *{white-space:nowrap}
 </div>
 
 </div>
+<sc-if value="{{ pop.history }}" hint-placeholder-val="{{ false }}">
+<div class="pop-scrim" onClick="{{ closePop }}"></div>
+<div class="pop " role="dialog" aria-modal="true" aria-labelledby="pt-history">
+<div class="pop-head"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="pop-kicker">MY QUOTES</span><h2 id="pt-history" class="pop-title">Comments &amp; Status History · Quote {{ pd.qno }}</h2></div><button class="pop-x" aria-label="Close" onClick="{{ closePop }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="pop-body">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="{{ pd.qstCls }}">{{ pd.qstatus }}</span><span class="pop-sub">{{ pd.qprod }}</span></div>
+<div class="pop-tw"><zt-table class="pop-table addr-t"><zt-thead><zt-tr><zt-th scope="col">Ref</zt-th><zt-th scope="col">Date</zt-th><zt-th scope="col">Name</zt-th><zt-th scope="col">Department</zt-th><zt-th scope="col">Comments</zt-th><zt-th scope="col">Previous Quote</zt-th></zt-tr></zt-thead>
+<zt-tbody><sc-for list="{{ pd.hist }}" as="h" hint-placeholder-count="3"><zt-tr><zt-td data-label="Ref" style="font-weight: 700; color: #7E4800; white-space: nowrap">{{ h.ref }}</zt-td><zt-td data-label="Date" style="white-space: nowrap">{{ h.date }}</zt-td><zt-td data-label="Name" style="font-weight: 600">{{ h.name }}</zt-td><zt-td data-label="Department">{{ h.dept }}</zt-td><zt-td data-label="Comments" style="min-width: 240px">{{ h.com }}</zt-td><zt-td data-label="Previous Quote">{{ h.prev }}</zt-td></zt-tr></sc-for></zt-tbody></zt-table></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ pop.msg }}" hint-placeholder-val="{{ false }}">
+<div class="pop-scrim" onClick="{{ closePop }}"></div>
+<div class="pop pop-sm" role="dialog" aria-modal="true" aria-labelledby="pt-msg">
+<div class="pop-head"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span class="pop-kicker">ZILLION PARTS</span><h2 id="pt-msg" class="pop-title">{{ pd.mTitle }}</h2></div><button class="pop-x" aria-label="Close" onClick="{{ closePop }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="pop-body">
+<div class="msg-row"><span class="msg-ic" aria-hidden="true"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><p class="pop-text" style="padding-top: 4px">{{ pd.mText }}</p></div>
+</div>
+</div>
+</sc-if>
 </main>
 </div>
 </div>
 </script>
 <script id="zp-logic" type="text/x-zp-logic">
-const PAGE = {"key": "dash", "cta": "Quote requests", "dash": {"unread": 4, "stats": [{"label": "Tracking notifications", "value": "0", "note": "You have 0 Shipment(s) on the way!", "link": "Tracking Page", "href": "#", "d": "M2 7h11v9H2zM13 10h4l4 4v2h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "tint": "rgba(121,177,196,.35)"}, {"label": "Financial notifications", "value": "0", "note": "You have 0 financials notification(s)", "link": "Financials Page", "href": "#", "d": "M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3", "tint": "rgba(121,177,196,.35)"}, {"label": "Messaging notifications", "value": "4", "note": "You have 4 Unread Messages", "link": "Messaging Page", "href": "#", "d": "M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "tint": "rgba(232,139,0,.3)"}, {"label": "My quotes", "value": "2", "note": "1 In Progress · 1 Confirmed", "link": "My Quotes", "href": "my-quotes-board.html", "d": "M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4", "tint": "rgba(0,31,56,.1)"}], "messages": [{"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "General Department", "subject": "Re: Christmas Greeting", "body": "Open the Messaging page to read this message."}, {"dept": "Sales Department", "subject": "Re: Seasonal Greetings & Order Support", "body": "Open the Messaging page to read this message."}], "quotes": [{"ref": "Q-2026-1785", "date": "29/09/2026", "title": "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "chip": "Confirmed", "tone": "white", "extra": "Expired", "extraTone": "brown"}, {"ref": "Q-2026-1784", "date": "28/08/2026", "title": "Technology Accuracy Adaptive Customized Pressure Flow Rate Cleaning Machine Cleaner Sewer Jetter Machines", "chip": "In Progress", "tone": "orange"}]}};
+const PAGE = {"key": "dash", "cta": "Quote requests", "dash": {"unread": 4, "stats": [{"label": "Tracking notifications", "value": "1", "note": "You have 1 Shipment(s) on the way!", "link": "Tracking Page", "href": "tracking.html", "d": "M2 7h11v9H2zM13 10h4l4 4v2h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "tint": "rgba(121,177,196,.35)"}, {"label": "Financial notifications", "value": "2", "note": "You have 2 financials notification(s)", "link": "Financials Page", "href": "financials.html", "d": "M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3", "tint": "rgba(121,177,196,.35)"}, {"label": "Messaging notifications", "value": "4", "note": "You have 4 Unread Messages", "link": "Messaging Page", "href": "messaging.html", "d": "M4 5h16v11H9l-5 4zM8 9h8M8 12h5", "tint": "rgba(232,139,0,.3)"}, {"label": "My quotes", "value": "2", "note": "1 In Progress · 1 Confirmed", "link": "My Quotes", "href": "my-quotes-board.html", "d": "M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M9 13h6M9 17h4", "tint": "rgba(0,31,56,.1)"}], "messages": [{"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "Sales Department", "subject": "Re: Your Quote Request Has Been Received", "body": "Thank you for your request for a quotation. We have received your request and our team is currently reviewing it.\n\nWe strive to provide you with a quotation within 48 hours. If we require any additional information, we will reach out to you promptly.\n\nIn the meantime, feel free to check your portal for updates or contact us if you have any questions.\n\nKind regards"}, {"dept": "General Department", "subject": "Re: Christmas Greeting", "body": "Open the Messaging page to read this message."}, {"dept": "Sales Department", "subject": "Re: Seasonal Greetings & Order Support", "body": "Open the Messaging page to read this message."}], "quotes": [{"ref": "Q-2026-1785", "date": "29/09/2026", "title": "Copper Control Cable Pvc Insulated Copper Tape Shielding And Steel Tape Armored Cable Wire", "chip": "Confirmed", "tone": "white", "extra": "Expired", "extraTone": "brown"}, {"ref": "Q-2026-1784", "date": "28/08/2026", "title": "Technology Accuracy Adaptive Customized Pressure Flow Rate Cleaning Machine Cleaner Sewer Jetter Machines", "chip": "In Progress", "tone": "orange"}]}};
 const ICON = {
   dash: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6',
@@ -430,17 +632,17 @@ const ICON = {
 const NAV = [
   { label: 'Dashboard', key: 'dash', href: 'dashboard.html', d: ICON.dash },
   { label: 'My Profile', key: 'profile', href: 'my-profile.html', d: ICON.profile },
-  { label: 'Messaging', key: 'msg', href: '#', d: ICON.msg, n: 4 },
-  { label: 'My Quotes', key: 'quotes', href: 'my-quotes-board.html', d: ICON.quotes },
-  { label: 'My Orders', key: 'orders', href: 'my-orders.html', d: ICON.orders },
-  { label: 'Tracking', key: 'tracking', href: '#', d: ICON.truck },
-  { label: 'Financials', key: 'fin', href: '#', d: ICON.fin },
-  { label: 'Molds Request', key: 'molds', href: '#', d: ICON.molds },
-  { label: 'Parts Request', key: 'parts', href: '#', d: ICON.parts },
-  { label: 'ZP Meetings', key: 'meet', href: '#', d: ICON.meet },
   { label: 'Events Calendar', key: 'events', href: 'events-calendar.html', d: ICON.cal },
-  { label: 'Tech. Support Log', key: 'support', href: 'tech-support-log.html', d: ICON.support, sep: true },
-  { label: 'Viewing History', key: 'hist', href: '#', d: ICON.hist }
+  { label: 'Financials', key: 'fin', href: 'financials.html', d: ICON.fin },
+  { label: 'Messaging', key: 'msg', href: 'messaging.html', d: ICON.msg, n: 4 },
+  { label: 'Molds Request', key: 'molds', href: 'molds-request.html', d: ICON.molds },
+  { label: 'My Orders', key: 'orders', href: 'my-orders.html', d: ICON.orders },
+  { label: 'My Quotes', key: 'quotes', href: 'my-quote.html', d: ICON.quotes },
+  { label: 'Parts Request', key: 'parts', href: 'parts-request.html', d: ICON.parts },
+  { label: 'Tech. Support Log', key: 'support', href: 'tech-support-log.html', d: ICON.support },
+  { label: 'Tracking', key: 'tracking', href: 'tracking.html', d: ICON.truck },
+  { label: 'Viewing History', key: 'hist', href: 'viewing-history.html', d: ICON.hist },
+  { label: 'ZP Meetings', key: 'meet', href: 'zp-meetings.html', d: ICON.meet }
 ];
 const TONE = { orange: 'chip s-orange', blue: 'chip s-blue', brown: 'chip s-brown', white: 'chip s-white' };
 class Component extends DCLogic {
@@ -471,7 +673,7 @@ class Component extends DCLogic {
       cls: 'msg' + (s.open === i ? ' on' : ''), pick: () => this.setState({ open: s.open === i ? -1 : i })
     }));
     const TONE = { orange: 'chip s-orange', blue: 'chip s-blue', brown: 'chip s-brown', white: 'chip s-white' };
-    const quotes = D.quotes.map(q => Object.assign({}, q, { chipCls: TONE[q.tone], hasExtra: !!q.extra, extraCls: TONE[q.extraTone || 'white'] }));
+    const quotes = D.quotes.map(q => Object.assign({}, q, { chipCls: TONE[q.tone], hasExtra: !!q.extra, extraCls: TONE[q.extraTone || 'white'], hist: () => this.openPop('history', { qno: q.ref, qprod: q.title, qstatus: q.chip.toUpperCase(), qstCls: TONE[q.tone], hist: __hist(q.ref, q.date, q.title, q.chip) }) }));
     const days = [];
     for (let i = 26; i <= 31; i++) days.push({ n: i, cls: 'day out' });
     for (let i = 1; i <= 30; i++) days.push({ n: i, cls: i === 30 ? 'day today' : 'day' });
@@ -484,6 +686,34 @@ class Component extends DCLogic {
     };
   }
 }
+const __POPS = ["msg", "history"];
+const __PDEF = {"mTitle": "", "mText": "", "qno": "", "qprod": "", "qstatus": "", "qstCls": "chip s-white", "hist": []};
+const __OK = {};
+
+const __hist = (no, date, product, status) => {
+  const S = 'Foued Tlijani', rows = [{ ref: 'FU-' + no.slice(-4) + '-01', date: date, name: 'Abdul Hakeem', dept: 'Customer', prod: product, com: 'Quote request submitted with quantity and delivery details.', prev: '—' }];
+  const add = (com, who, dept, prev) => rows.push({ ref: 'FU-' + no.slice(-4) + '-0' + (rows.length + 1), date: date, name: who || S, dept: dept || 'Sales Department', prod: product, com: com, prev: prev || '—' });
+  if (/progress/i.test(status)) add('Request sent to suppliers for pricing. We will send the quotation within 48 hours.');
+  if (/received|revision|confirmed/i.test(status)) { add('Supplier offers received and checked.'); add('Quotation sent to the customer. Valid for 30 days.'); }
+  if (/revision/i.test(status)) add('Revision requested: better unit price for a larger quantity and DDP delivery.', 'Abdul Hakeem', 'Customer', no);
+  if (/confirmed/i.test(status)) add('Order confirmed from the Customer Portal.', 'Abdul Hakeem', 'Customer');
+  return rows.reverse();
+};
+const __EXTRA = function (self, v, msg) {
+  return {};
+};
+Component.prototype.openPop = function (name, data) { this.setState({ pop: name, popData: data || {} }); };
+const __rvp = Component.prototype.renderVals;
+Component.prototype.renderVals = function () {
+  const self = this, st = this.state || {}, cur = st.pop || '';
+  const v = __rvp.call(this), pop = {}, po = {};
+  __POPS.forEach(k => { pop[k] = cur === k; po[k] = () => self.openPop(k); });
+  const pd = Object.assign({}, __PDEF, st.popData || {});
+  const ok = __OK[cur] || ['Done', ''];
+  const msg = (t, x, extra) => self.setState(Object.assign({ pop: 'msg', popData: { mTitle: t, mText: x } }, extra || {}));
+  return Object.assign(v, { pop: pop, po: po, pd: pd, closePop: () => self.setState({ pop: null }),
+    confirmOk: () => msg(pd.okTitle || ok[0], pd.okText || ok[1]) }, __EXTRA(self, v, msg));
+};
 const __rv = Component.prototype.renderVals;
 Component.prototype.renderVals = function () {
   const self = this, open = !!(this.state && this.state.menuOpen);

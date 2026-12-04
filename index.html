@@ -7,32 +7,49 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap">
 <style>
 *{box-sizing:border-box}
+html{scroll-padding-top:24px}
 body{margin:0;min-height:100vh;font-family:'Open Sans',Helvetica,Arial,sans-serif;color:#001F38;background:linear-gradient(90deg,#E9F1F5 0%,#EEF4F7 40%,#F5F8FA 70%,#E6EEF2 100%)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 48px;background:#FFFFFF}
 header img{height:72px;display:block}
 .tag{font-size:13px;font-weight:700;color:#0D3D54;background:#E9F1F5;padding:6px 12px;border-radius:999px}
-main{max-width:1200px;margin:0 auto;padding:40px 24px 64px}
+.ptags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.ptag{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;background:#001F38;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.ptag:hover{background:#E88B00;color:#001F38}
+.ptag.p-premium{background:#9E0B0F}.ptag.p-premium:hover{background:#E88B00;color:#001F38}
+.ptag.p-executive{background:#0D3D54}
+.ptag.p-crm{background:#E88B02;color:#142137}.ptag.p-crm:hover{background:#142137;color:#FFFFFF}
+.p-crm .dot{background:#E88B02}.ptag.p-crm .dot{background:#142137}
+.dot{width:10px;height:10px;border-radius:50%;background:#001F38;display:inline-block;flex:0 0 auto}
+.p-premium .dot{background:#9E0B0F}.p-executive .dot{background:#0D3D54;box-shadow:0 0 0 2px #79B1C4}
+.ptag .dot{background:#FFFFFF;box-shadow:none}
+.ptag:focus-visible,.card:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:36px 24px 64px}
 h1{margin:0 0 6px;font-size:36px;line-height:1.15}
-.lead{margin:0 0 32px;color:#4F5A63;font-size:15px;max-width:70ch;line-height:1.6}
-h2{margin:28px 0 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0D3D54}
+.lead{margin:0 0 12px;color:#4F5A63;font-size:15px;max-width:70ch;line-height:1.6}
+.portal{margin-top:28px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(0,31,56,.1)}
+h2{margin:0;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#001F38}
+.pcount{font-size:13px;font-weight:600;color:#4F5A63}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 20px;border-radius:18px;text-decoration:none;color:#001F38;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 24px rgba(0,31,56,.07);transition:transform .15s ease,box-shadow .15s ease}
+.p-premium .card{border-top:3px solid rgba(158,11,15,.55)}
 .card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,31,56,.12)}
-.card:focus-visible{outline:2px solid #E88B00;outline-offset:2px}
 .name{font-size:17px;font-weight:700}
 .desc{font-size:14px;line-height:1.55;color:#4F5A63}
 .file{margin-top:auto;padding-top:8px;font-size:12px;font-weight:600;color:#0D3D54}
 .note{margin-top:36px;font-size:13px;color:#4F5A63}
-@media (max-width:760px){header{padding:8px 16px}header img{height:50px}h1{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (max-width:760px){header{padding:8px 16px}header img{height:50px}h1{font-size:28px}.ptag{min-height:38px;padding:0 14px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <header><img src="assets/zillion-logo.png" alt="Zillion Parts"><span class="tag">Design preview</span></header>
 <main>
 <h1>Portal pages</h1>
-<p class="lead">Every page of the new customer and executive portal design. Open a page to see it; the logo on each page brings you back here. All pages adapt to phones, so open them on a phone (or a narrow browser window) to see the mobile design.</p>
-<section aria-labelledby="g-cust">
-<h2 id="g-cust">Customer portal</h2>
+<p class="lead">Every page of the new customer, premium and executive portal design. Open a portal below, or pick any page from the lists. The logo on each page brings you back here. All pages adapt to phones, so open them on a phone (or a narrow browser window) to see the mobile design.</p>
+<nav class="ptags" aria-label="Open a portal"><a class="ptag p-customer" href="dashboard.html"><span class="dot" aria-hidden="true"></span>Customer portal</a><a class="ptag p-premium" href="premium-dashboard.html"><span class="dot" aria-hidden="true"></span>Premium portal</a><a class="ptag p-executive" href="executive-quote-requests.html"><span class="dot" aria-hidden="true"></span>Executive portal</a></nav>
+<section class="portal p-customer" id="customer" data-p="customer" aria-labelledby="h-customer">
+<div class="phead"><h2 id="h-customer"><span class="dot" aria-hidden="true"></span>Customer portal</h2><span class="pcount">14 pages</span></div>
 <ul class="grid">
 <li><a class="card" href="dashboard.html"><span class="name">Dashboard</span><span class="desc">Notifications, messages, quotes, calendar and tracking at a glance.</span><span class="file">dashboard.html</span></a></li>
 <li><a class="card" href="my-profile.html"><span class="name">My Profile</span><span class="desc">Account information, email and password, addresses and account deletion.</span><span class="file">my-profile.html</span></a></li>
@@ -41,16 +58,42 @@ h2{margin:28px 0 12px;font-size:14px;font-weight:700;letter-spacing:.06em;text-t
 <li><a class="card" href="my-orders.html"><span class="name">My Orders</span><span class="desc">Order steps from confirmation to delivery, plus Create RMA.</span><span class="file">my-orders.html</span></a></li>
 <li><a class="card" href="tech-support-log.html"><span class="name">Tech. Support Log</span><span class="desc">Support requests with model, product, date and admin reply.</span><span class="file">tech-support-log.html</span></a></li>
 <li><a class="card" href="events-calendar.html"><span class="name">Events Calendar</span><span class="desc">Month, week, day and list views with search, category and location filters.</span><span class="file">events-calendar.html</span></a></li>
+<li><a class="card" href="financials.html"><span class="name">Financials</span><span class="desc">Payment status, open invoices and the account statement with running balance.</span><span class="file">financials.html</span></a></li>
+<li><a class="card" href="messaging.html"><span class="name">Messaging</span><span class="desc">Inbox with the Zillion Parts departments, reader, reply and new message.</span><span class="file">messaging.html</span></a></li>
+<li><a class="card" href="molds-request.html"><span class="name">Molds Request</span><span class="desc">Non-standard molds requests, the 5-step application and request details.</span><span class="file">molds-request.html</span></a></li>
+<li><a class="card" href="parts-request.html"><span class="name">Parts Request</span><span class="desc">Non-standard parts requests, the 5-step application and request details.</span><span class="file">parts-request.html</span></a></li>
+<li><a class="card" href="tracking.html"><span class="name">Tracking</span><span class="desc">Shipment reports, order progress, carrier details and shipment events.</span><span class="file">tracking.html</span></a></li>
+<li><a class="card" href="viewing-history.html"><span class="name">Viewing History</span><span class="desc">Products comparison and viewed products, events and suppliers.</span><span class="file">viewing-history.html</span></a></li>
+<li><a class="card" href="zp-meetings.html"><span class="name">ZP Meetings</span><span class="desc">Meetings calendar with month, week, day and list views, plus meeting requests.</span><span class="file">zp-meetings.html</span></a></li>
 </ul>
 </section>
-<section aria-labelledby="g-prem">
-<h2 id="g-prem">Premium portal</h2>
+<section class="portal p-premium" id="premium" data-p="premium" aria-labelledby="h-premium">
+<div class="phead"><h2 id="h-premium"><span class="dot" aria-hidden="true"></span>Premium portal</h2><span class="pcount">20 pages</span></div>
 <ul class="grid">
 <li><a class="card" href="premium-dashboard.html"><span class="name">Dashboard</span><span class="desc">Tracking, financial and messaging notifications with the calendar, red premium sidebar.</span><span class="file">premium-dashboard.html</span></a></li>
+<li><a class="card" href="premium-messaging.html"><span class="name">Messaging</span><span class="desc">Inbox with the Zillion Parts departments, reply and new message.</span><span class="file">premium-messaging.html</span></a></li>
+<li><a class="card" href="premium-tenders-board.html"><span class="name">Tenders Board</span><span class="desc">General and limited tenders with full details and Submit Quote.</span><span class="file">premium-tenders-board.html</span></a></li>
+<li><a class="card" href="premium-zp-statistics.html"><span class="name">ZP Statistics</span><span class="desc">Six KPIs, daily or monthly performance chart and product views.</span><span class="file">premium-zp-statistics.html</span></a></li>
+<li><a class="card" href="premium-market-insights.html"><span class="name">Market Insights</span><span class="desc">Country reports with growth, imports, lead times and categories.</span><span class="file">premium-market-insights.html</span></a></li>
+<li><a class="card" href="premium-reports.html"><span class="name">Reports</span><span class="desc">Reports library with preview, download and download history.</span><span class="file">premium-reports.html</span></a></li>
+<li><a class="card" href="premium-media.html"><span class="name">Media</span><span class="desc">Media library with upload, edit, preview and delete.</span><span class="file">premium-media.html</span></a></li>
+<li><a class="card" href="premium-meeting-requests.html"><span class="name">Meeting Requests</span><span class="desc">Buyer meeting requests at events, to accept or decline.</span><span class="file">premium-meeting-requests.html</span></a></li>
+<li><a class="card" href="premium-my-profile.html"><span class="name">My Profile</span><span class="desc">Account information, password, addresses and account deletion.</span><span class="file">premium-my-profile.html</span></a></li>
+<li><a class="card" href="premium-events-calendar.html"><span class="name">Events Calendar</span><span class="desc">Events with details, Post Meeting and Join event.</span><span class="file">premium-events-calendar.html</span></a></li>
+<li><a class="card" href="premium-financials.html"><span class="name">Financials</span><span class="desc">Payment status, open invoices and the account statement.</span><span class="file">premium-financials.html</span></a></li>
+<li><a class="card" href="premium-molds-request.html"><span class="name">Molds Request</span><span class="desc">Molds requests, the 5-step application and details.</span><span class="file">premium-molds-request.html</span></a></li>
+<li><a class="card" href="premium-my-order.html"><span class="name">My Order</span><span class="desc">Purchase Orders from Procurement, with Accept PO and invoice upload.</span><span class="file">premium-my-order.html</span></a></li>
+<li><a class="card" href="premium-my-quotes.html"><span class="name">My Quotes</span><span class="desc">RFQs sent to you, with Upload Quote and history.</span><span class="file">premium-my-quotes.html</span></a></li>
+<li><a class="card" href="premium-parts-request.html"><span class="name">Parts Request</span><span class="desc">Parts requests, the 5-step application and details.</span><span class="file">premium-parts-request.html</span></a></li>
+<li><a class="card" href="premium-tech-support-log.html"><span class="name">Tech. Support Log</span><span class="desc">Support requests with model, product and admin reply.</span><span class="file">premium-tech-support-log.html</span></a></li>
+<li><a class="card" href="premium-tracking.html"><span class="name">Tracking</span><span class="desc">Order progress, carrier details and shipment events.</span><span class="file">premium-tracking.html</span></a></li>
+<li><a class="card" href="premium-zp-meetings.html"><span class="name">ZP Meetings</span><span class="desc">Meetings calendar with details and cancel.</span><span class="file">premium-zp-meetings.html</span></a></li>
+<li><a class="card" href="premium-new-product.html"><span class="name">New Products</span><span class="desc">Add New Product form: general, price, stock, SEO, images, attachments.</span><span class="file">premium-new-product.html</span></a></li>
+<li><a class="card" href="premium-my-products-list.html"><span class="name">My Products List</span><span class="desc">Your marketplace products with status, edit and delete.</span><span class="file">premium-my-products-list.html</span></a></li>
 </ul>
 </section>
-<section aria-labelledby="g-exec">
-<h2 id="g-exec">Executive portal</h2>
+<section class="portal p-executive" id="executive" data-p="executive" aria-labelledby="h-executive">
+<div class="phead"><h2 id="h-executive"><span class="dot" aria-hidden="true"></span>Executive portal</h2><span class="pcount">3 pages</span></div>
 <ul class="grid">
 <li><a class="card" href="executive-quote-requests.html"><span class="name">Quote Requests</span><span class="desc">All-portal quote requests with stages, RFQ status and actions.</span><span class="file">executive-quote-requests.html</span></a></li>
 <li><a class="card" href="message-to-customer.html"><span class="name">Message to Customer</span><span class="desc">Inbox of customer conversations with reader, reply and new message.</span><span class="file">message-to-customer.html</span></a></li>
